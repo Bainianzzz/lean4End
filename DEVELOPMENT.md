@@ -1,4 +1,4 @@
-# 终末地 · Lean 4 战斗模型
+# lean4End · 终末地配队助手开发指南
 
 各队打法、搜索范围与验证见[配队文档](docs/teams/)。
 生成可导入的排轴文件见 [Endaxis JSON 格式](.agents/skills/endaxis-json/SKILL.md)。

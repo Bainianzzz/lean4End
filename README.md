@@ -1,22 +1,34 @@
-# lean4End · 明日方舟：终末地战斗模型
+# lean4End · 终末地配队助手
 
-用 Lean 4 研究《明日方舟：终末地》的技能机制与配队排轴。模型按帧追踪技力、技能衔接和命中效果，筛出能完成的操作序列，再比较期望伤害与耗时。
+lean4End 是面向《明日方舟：终末地》的 AI 辅助配队与排轴分析工具。你可以和 AI 编程助手一起研究一支队伍的打法，找出连携触发条件、技力瓶颈和影响伤害的关键操作。
 
-## 提弗洛斯的第几发射击后接连携？
+## 怎么用
 
-提弗洛斯的连携可以重置空中攻击次数。同样射九发，先射五发再接连携，和先射四发再接连携，哪种开场更好？
+用能读取仓库、修改代码和运行命令的 AI 编程助手打开项目，告诉它你的队伍、战斗条件和想比较的打法。例如：
 
-在提弗洛斯、诀、艾尔黛拉、梨诺组成的自然队中，限定单目标、不开终结技、四人都触发连携，模型从 13,743 条候选路线中筛出了 277 条可行路线。
+> 我想让这支队伍在不开终结技的情况下打出四人连携。请比较不同的技能顺序，列出每一步的剩余技力、总伤害和耗时。如果某个顺序打不出来，指出卡在哪一步。
 
-| 射击顺序 | 期望总伤害 | 出怪后耗时（30 FPS） | 出怪后 DPS |
-| --- | ---: | ---: | ---: |
-| 5 + 4 | 145,048 | 379 帧 | 11,481 |
-| 4 + 5 | 145,930 | 413 帧 | 10,600 |
+AI 根据问题整理干员机制、补充队伍规则并生成候选操作序列。Lean 4 按帧检查每条路线能否完成，计算期望伤害，并在给定候选范围内验证最优结果。你还可以让 AI 把选定的路线整理成 [Endaxis 排轴文件](.agents/skills/endaxis-json/SKILL.md)。
 
-**5 + 4 少打约 882 点伤害，但快了 34 帧，DPS 高出 8.31%。** [Lean 证明](Endfield/Teams/TyphoeusNature/Search.lean)表明，在当前候选集和默认时序下，5 + 4 的开场 DPS 最高。模型假设第五发射出后第 1 帧就能接连携，实机输入窗口仍需验证。这个结论也只适用于开场。
+[伤害、时间轴和搜索模块](Endfield/Core/)可跨队伍复用。当前已建模提弗洛斯、诀、艾尔黛拉和梨诺，完整配队示例为提弗洛斯自然队。分析新阵容时，先按[干员建模指南](.agents/skills/endfield-operator/SKILL.md)补齐缺少的干员机制，再按[开发指南](DEVELOPMENT.md#新增配队)定义队友互动和搜索范围。
 
-- [自然队排轴](docs/teams/TyphoeusNature.md)给出完整操作顺序、配装、衔接窗口和搜索范围。
-- [提弗洛斯单人研究](docs/operators/Typhoeus.md)解释开局资源如何支持九发射击，以及每次命中如何结算。
+## 示例：提弗洛斯自然队
+
+同样射九发，提弗洛斯在第四发还是第五发后接连携更好？在单目标、不开终结技、四人都触发连携的条件下，模型从 13,743 条候选路线中筛出 277 条可行路线。**第五发后接连携的方案少打约 882 点伤害，但快了 34 帧，开场 DPS 高出 8.31%。**
+
+[查看完整打法和实机限制](docs/teams/TyphoeusNature.md) · [单人机制分析](docs/operators/Typhoeus.md) · [Lean 证明](Endfield/Teams/TyphoeusNature/Search.lean)
+
+<details>
+<summary>复现这支队伍的搜索结果</summary>
+
+安装 [Lean 4 和 Lake](https://lean-lang.org/install/)，在仓库根目录运行以下命令。项目使用 [lean-toolchain](lean-toolchain) 指定的版本，已包含所需数据。
+
+```sh
+lake build Endfield.Teams.TyphoeusNature.Plans
+lake env lean Endfield/Teams/TyphoeusNature/Search.lean
+```
+
+</details>
 
 ## 数据来源与相关工具
 
@@ -27,13 +39,4 @@
 | [AKE 代码分析](https://t.me/s/shiroha_leaks_ake?before=266) | 为提弗洛斯开局持有 4 枚猎矢的假设提供参考。 |
 | [Endaxis 排轴终端](https://www.end-axis.com/) | 可视化编排技能时间轴。仓库提供 [v4 导入格式与样例](.agents/skills/endaxis-json/SKILL.md)。 |
 
-## 复现搜索
-
-安装 [Lean 4 和 Lake](https://lean-lang.org/install/)，在仓库根目录运行以下命令。项目使用 [lean-toolchain](lean-toolchain) 指定的版本，已包含所需数据。
-
-```sh
-lake build Endfield.Teams.TyphoeusNature.Plans
-lake env lean Endfield/Teams/TyphoeusNature/Search.lean
-```
-
-如需用 Python 3 和 curl 更新数据快照、添加配队或检查伤害算例，见[开发指南](DEVELOPMENT.md)。
+如需用 Python 3 和 curl 更新数据快照或检查伤害算例，见[开发指南](DEVELOPMENT.md)。

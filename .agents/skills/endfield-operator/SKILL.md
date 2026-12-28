@@ -20,4 +20,4 @@ description: 在 lean4End 中新增或校正《明日方舟：终末地》干员
 
 区分表内事实、用户给定条件和待验证假设。例如猎矢上限不能推出开局满箭。参考 `Typhoeus/Opening.lean`，在 `checks/Operators/<Name>.lean` 验证代表动作序列和关键边界，如冷却结束前一帧与结束帧。可行性证明只覆盖给定初态与路径。
 
-按需编译对应模块，运行 `lake env lean checks/Operators/<Name>.lean`。新增角色时更新 README 导航，独立研究结论放在 `docs/operators/<Name>.md`。
+按需编译对应模块，运行 `lake env lean checks/Operators/<Name>.lean`。新增角色时更新 DEVELOPMENT.md 中的仓库导航和 README.md 中的干员覆盖范围，独立研究结论放在 `docs/operators/<Name>.md`。
