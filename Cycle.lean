@@ -1,4 +1,4 @@
-import Typhoeus
+import Typhoeus.Damage
 import Typhoeus.Allies
 
 namespace Squad
@@ -26,20 +26,39 @@ structure Team where
   sheepEnergy : Nat := 0
   songEnergy : Nat := 0
   jueEnergy : Nat := 0
-  damage : Nat := 0
+  damage : Rat := 0
   shots : Nat := 0
-  burstWeight : Nat := 0
+
 
 def boost (p : Nat) (on : Bool) := if on then p else 0
 
--- 基础攻击 × 技能系数。攻击、法伤、易伤分组，组内相加。保留千分之一分。
-def weight (s : Team) (atk rate bonus spell : Nat) (natural : Bool) : Nat :=
+open Damage
+
+def musicBonus (s : Team) := pm (boost Liino.skill_atk_up (s.music > s.t.frame))
+
+-- 队伍事件只负责选出命中时适用的效果，乘区规则统一由 Damage 处理。
+def context (s : Team) (natural : Bool) : Context :=
   let f := s.t.frame
-  let a := 1000 + bonus + boost Liino.skill_atk_up (s.music > f)
-  let v := 1000 + boost Ardelia.skill_rate_vul_base (s.fragile > f) +
-    boost Ardelia.wp_spell_dmg_taken_up (s.dream > f) +
-    boost Jue.link_rate_pre (natural && s.cage > f)
-  atk * rate * a * (1000 + spell) * v / 1000000000
+  let age := f - (s.corrosion - Ardelia.link_duration_corrupt)
+  let shred := if f < s.corrosion then Damage.corrosion .one 0 (age / Data.fps) else 0
+  { fragile := [pm (boost Ardelia.skill_rate_vul_base (s.fragile > f)),
+                pm (boost Jue.link_rate_pre (natural && s.cage > f))]
+    vulnerable := [pm (boost Ardelia.wp_spell_dmg_taken_up (s.dream > f))]
+    resistance := .enemy (-shred) 0 }
+
+def liinoAtk (s : Team) :=
+  Damage.attack Liino.baseAtk ((Liino.mainStat + Liino.wp_will : Rat) * (1 + pm Liino.wp_primary_attr_up))
+    Liino.subStat (musicBonus s) 0
+
+def sheepAtk (s : Team) :=
+  Damage.attack Ardelia.baseAtk (Ardelia.mainStat + Ardelia.wp_wisd)
+    (Ardelia.subStat * (1 + pm Ardelia.wp_second_attr_up)) (musicBonus s) 0
+
+def jueHit (s : Team) (rate : Nat) (buff : Bool) :=
+  let atk := Damage.attack Jue.baseAtk (Jue.mainStat + Jue.wp_wisd) Jue.subStat
+    (pm Jue.wp_atk_up + musicBonus s) 0
+  let c := context s true
+  regular { c with bonuses := [pm (boost Jue.wp_spell_dmg_up buff)] } atk (pm rate)
 
 def spend (s : Team) (cost : Nat) : Option Team := do
   guard (s.t.sp ≥ cost)
@@ -49,8 +68,7 @@ def spend (s : Team) (cost : Nat) : Option Team := do
 def tyHit (s : Team) (r : Result) : Option Team := do
   let (t,h) ← r
   return { s with t, heavy := h.heavy && !s.broken && s.target.nature == 0
-                  damage := s.damage + weight s baseAttack (h.directBP / 10) Data.weaponAtkPct
-                    (spellBonusPermille s.t) true }
+                  damage := s.damage + (resolve s.t h (context s true) .other (musicBonus s)).total }
 
 def step (s : Team) (m : Move) : Option Team := do
   let f := s.t.frame
@@ -58,27 +76,28 @@ def step (s : Team) (m : Move) : Option Team := do
   | .sing =>
     let x ← spend s Liino.skillCost
     return { x with music := f + Liino.skill_music_duration
-                    damage := s.damage + weight s Liino.baseAtk Liino.skill_display_atk_scale 0 0 false }
+                    damage := s.damage + regular (context s false) (liinoAtk s) (pm Liino.skill_display_atk_scale) }
   | .ground => tyHit s (normal s.t false true false 0)
   | .sheep =>
     guard (s.heavy && f ≥ s.sheepReady)
+    -- §2.1 强制腐蚀无初始异常伤害，只计技能本身。
     let rate := Ardelia.link_atk_scale + Ardelia.link_atk_scale_boom
     return { s with heavy := false, sheepReady := f + Ardelia.linkCD
                     sheepEnergy := s.sheepEnergy + Ardelia.link_usp
                     corrosion := f + Ardelia.link_duration_corrupt, abnormal := s.music > f
-                    damage := s.damage + weight s Ardelia.baseAtk rate 0 0 true }
+                    damage := s.damage + regular (context s true) (sheepAtk s) (pm rate) }
   | .songLink =>
     guard (s.music > f && s.abnormal && f ≥ s.songReady)
     return { s with songReady := f + Liino.linkCD, abnormal := false
                     songEnergy := s.songEnergy + Liino.link_usp
                     refund := f + Liino.atb_return_duration
-                    damage := s.damage + weight s Liino.baseAtk Liino.link_display_atk_scale 0 0 false }
+                    damage := s.damage + regular (context s false) (liinoAtk s) (pm Liino.link_display_atk_scale) }
   | .dolly =>
     guard (f < s.corrosion)
     let x ← spend s Ardelia.skillCost
     return { x with corrosion := 0, abnormal := s.music > f, fragile := f + Ardelia.skill_duration_vul
                     dream := f + Ardelia.wp_duration
-                    damage := s.damage + weight s Ardelia.baseAtk Ardelia.skill_atk_scale 0 0 true }
+                    damage := s.damage + regular (context s true) (sheepAtk s) (pm Ardelia.skill_atk_scale) }
   | .jue =>
     -- 智形态：战技施加自然附着，立即接连携。爆炸在囹圄结束结算。
     guard (Jue.intellect + Jue.wp_wisd ≥ Jue.will && f ≥ s.jueReady)
@@ -87,8 +106,8 @@ def step (s : Team) (m : Move) : Option Team := do
                       cage := f + Jue.link_duration, jueReady := f + Jue.linkCD
                       jueEnergy := s.jueEnergy + Jue.link_usp }
     return { y with damage := s.damage +
-                      weight s Jue.baseAtk Jue.skill_atk_scale_wisd Jue.wp_atk_up 0 true +
-                      weight y Jue.baseAtk Jue.link_atk_scale_touch Jue.wp_atk_up Jue.wp_spell_dmg_up true }
+                      jueHit s Jue.skill_atk_scale_wisd false +
+                      jueHit y Jue.link_atk_scale_touch true }
   | .riseShot =>
     let x ← tyHit s (battle s.t)
     return { x with refund := 0, t := { x.t with sp := x.t.sp + boost Liino.atb_return (s.refund > f) } }
@@ -97,14 +116,15 @@ def step (s : Team) (m : Move) : Option Team := do
     let e := { s.target with inside := s.t.field > 0 }
     let (t, [(target,h)]) ← shoot s.t [e] | none
     let x ← tyHit s (some (t,h))
-    let b := weight s baseAttack (h.burstPct * 10) Data.weaponAtkPct (spellBonusPermille s.t) true
-    return { x with target, shots := s.shots + 1
-                    burstWeight := s.burstWeight + b * (100 + h.fieldBonus) / 100 }
+    return { x with target, shots := s.shots + 1 }
 
 def tick (s : Team) (dt : Nat) : Team :=
   let boom := s.t.frame < s.cage && s.cage ≤ s.t.frame + dt
-  let extra := weight s Jue.baseAtk Jue.link_atk_scale_boom Jue.wp_atk_up Jue.wp_spell_dmg_up true
-  { s with t := advance s.t dt, damage := s.damage + if boom then extra else 0 }
+  let extra := if boom then
+    let atBoom := { s with t := advance s.t (s.cage - s.t.frame) }
+    jueHit atBoom Jue.link_atk_scale_boom (atBoom.jueReady - Jue.linkCD + Jue.wp_duration > s.cage)
+    else 0
+  { s with t := advance s.t dt, damage := s.damage + extra }
 
 open Move
 
@@ -168,7 +188,8 @@ def plans (n : Nat) : List Plan := Id.run do
         ps := ps.push ⟨pre,(if pre == none then [sing] else []) ++ base ++ xs⟩
   return ps.toList
 
-def score (s : Team) (burstPermille : Nat) := s.damage + s.burstWeight * burstPermille / 1000
+-- 只在完整路线结算时转成千分之一伤害。
+def score (s : Team) := (s.damage * 1000).floor.toNat
 
 def candidates := [3,4,5].flatMap plans
 
@@ -179,12 +200,12 @@ structure Best where
   plan : Plan := ⟨none,[]⟩
   deriving Repr
 
-def search (ps : List Plan) (timing : Timing := {}) (burst := 1000) :=
+def search (ps : List Plan) (timing : Timing := {}) :=
   ps.foldl (fun (acc : Best) p =>
     match run p timing with
     | none => acc
     | some s =>
-      let v := score s burst
+      let v := score s
       let dt := s.t.frame - timing.lead
       if v * acc.frames > acc.value * dt then ⟨acc.count+1,v,dt,p⟩
       else { acc with count := acc.count+1 }) {}

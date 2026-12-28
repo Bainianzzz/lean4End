@@ -80,6 +80,17 @@ def extract(cid):
                     gemTags=gemTags, gemNames=gemNames)
     return snapshot
 
+def damage_stats(d):
+    from fractions import Fraction
+    char = table("CharacterTable")[d["charId"]]
+    attrs = {a["attrType"]: Fraction(str(a["attrValue"])) for a in d["stats"]["Attribute"]["attrs"]}
+    for node in d["attributeNodes"]:
+        for a in node["attributeModifiers"]:
+            attrs[a["attrType"]] += Fraction(str(a["attrValue"]))
+    for key, name in [("mainAttrType", "mainStat"), ("subAttrType", "subStat")]:
+        value = attrs[char[key]]
+        yield f"def {name} : Rat := {value.numerator} / {value.denominator}"
+
 if __name__ == "__main__":
     snapshot = extract("chr_0034_typhoea")
     cid, wid, name = snapshot["charId"], snapshot["weaponId"], snapshot["weaponName"]
@@ -111,6 +122,7 @@ if __name__ == "__main__":
     for index, label in [(0, "level"), (39, "strength"), (40, "agility"), (41, "intellect"),
                          (42, "will"), (1, "hp"), (2, "attack")]:
         emit(label, int(attrs[index]))
+    lines.extend(damage_stats(snapshot))
     emit("trustAgi", sum(n["attributeModifiers"][0]["attrValue"] for n in agi))
     emit("weaponAttack", upgrade["baseAtk"])
     emit("weaponPotential", snapshot["weaponPotential"])
