@@ -1,44 +1,40 @@
-# 直接生成 Endaxis 排轴 JSON
+# Endaxis 排轴 JSON 格式（v4）
 
-从 [endaxis.json](endaxis.json) 复制完整项目，在本地写入动作，最后一次性导入[排轴终端](https://www.end-axis.com/timeline)。样例已在在线版验证，提弗洛斯从第 0 帧开始完整普攻，第 150 帧释放战技。六个动作都有伤害。样例没有武器和装备，仅用于验证格式。
+[Rotation.md](Rotation.md) 给出已规划的循环。[endaxis.json](endaxis.json) 是已验证可导入的完整结构样例，仅含一名无武器干员。
 
-## 生成新文件
+## 项目结构
 
-在仓库根目录运行下面的命令。它从样例提取技能标识，重新生成两轮动作，第二轮从第 10 秒开始。按目标排程替换循环即可。
+| 路径 | 格式 |
+|---|---|
+| 根对象 | `kind: "EndaxisProject"`、`schemaVersion: 4`、`fps: 30`。其余元数据和 `definitionLibrary` 见样例 |
+| `scenarios[]` | 每个方案有唯一字符串 `id` 和显示名 `name`。根字段 `activeScenarioId` 引用其中一个 `id` |
+| `scenarios[].battle` | `prepFrames` 为战前帧数，`durationFrames` 为战斗帧数，`resourceRules` 为技力配置 |
+| `scenarios[].tracks` | 固定四个槽位，每个槽位为一条干员轨道或 `null` |
 
-```sh
-python3 - <<'PY'
-import json
-from pathlib import Path
+轨道包含唯一字符串 `id`、干员配置 `operator`、武器 `weapon`、装备 `gears`、初始状态 `initialState` 和动作数组 `skillCasts`。
 
-project = json.loads(Path("docs/endaxis.json").read_text())
-scenario = project["scenarios"][0]
-scenario["name"] = "提弗洛斯两轮"
-track = scenario["tracks"][0]
-sources = {c["id"]: c["source"] for c in track["skillCasts"]}
-casts = []
-for start in (0, 300):
-    for key in ("a1", "a2", "a3", "a4", "a5", "e"):
-        if key in ("a1", "e"):
-            placement = {"startFrame": start + (150 if key == "e" else 0)}
-        else:
-            placement = {"afterCastId": casts[-1]["id"]}
-        casts.append({"id": f"ty-{start}-{key}", "source": sources[key],
-                      "placement": placement})
-track["skillCasts"] = casts
-Path("rotation.json").write_text(json.dumps(project, ensure_ascii=False, indent=2) + "\n")
-PY
+- `operator.operatorSlug` 是 Endaxis 干员标识，如 `typhoeus`。等级、潜能、信赖、技能等级和天赋字段见样例。
+- `weapon` 为 `null` 或包含 `weaponSlug`（字符串）、`level`、`potential`（整数）、`tuned`（布尔值）、`traitLevels`（按武器词条顺序排列的整数数组）的对象。
+
+## 动作对象
+
+`skillCasts[]` 每项表示一次施放。多段普攻每段各占一项，同一段的多次命中共用一项。
+
+```json
+{
+  "id": "a1",
+  "source": {
+    "kind": "operatorSkill",
+    "skillGroupKey": "basicAttack",
+    "skillKey": "chr_0034_typhoea_attack1"
+  },
+  "placement": { "startFrame": 0 }
+}
 ```
 
-## 换排程或干员
+`id` 在方案内唯一。同一技能重复施放时，`source` 可复用。两项技能标识来自该干员的 Endaxis 定义，`skillGroupKey` 对应 `skillGroups[].key`，`skillKey` 必须属于该组或其变体的 `skillIds`。
 
-- 保留外层 `EndaxisProject`、`schemaVersion: 4` 和四个轨道槽位。空槽填 `null`。多方案时让 `activeScenarioId` 指向目标方案的 `id`。
-- 每次施放给一个方案内唯一的 `id`。同一技能可复用 `source`。完整普攻逐段写入，提弗洛斯的第五段就是重击。
-- 已知绝对帧时写 `placement.startFrame`。每秒 30 帧，开战为 0，战前最早为 `-battle.prepFrames`。已有帧数直接用，先确认来源帧率。样例的 150 帧是开战后 5 秒。
-- 紧接上一段时只写 `placement.afterCastId`，引用同轨前一个动作的实例 ID。两种定位互斥，每个前驱最多接一个后继，引用不能成环。跨轨对齐用绝对帧。
-- 换人时同时更新轨道 ID、`operator.operatorSlug`、养成配置和技能来源。内置技能用 `source.kind = "operatorSkill"`。从同版本项目或站点公开的干员定义中查 `skillGroups`，取组的 `key` 作 `skillGroupKey`，取该组或变体的 `skillIds` 成员作 `skillKey`。例如提弗洛斯的 slug 是 `typhoeus`，战技组为 `battleSkill`，技能却叫 `chr_0034_typhoea_normal_skill_floating_start`。无法从 slug 直接拼出技能名。
-- 查新技能时，从时间轴页面 HTML 找当前入口 JS，在入口里搜索 `typhoeus.generated` 等干员模块名，按实际资源路径读取对应文件，搜索 `skillGroups:`。文件名里的哈希随版本变化。
+`placement` 有两种互斥写法。
 
-## 验收
-
-在「文件 → 导入文件」选择 JSON，用「导入部分方案 → 导入所选方案」追加。核对新方案名、轨道、动作数和开始帧。上面的两轮应有 12 个动作，战技分别在第 150、450 帧。若只看到干员，先检查目标轨道的 `skillCasts` 是否为空。再看战斗日志中的技力、连携条件和伤害。导入成功只说明格式被接受。
+- `{"startFrame": 150}` 表示绝对开始帧。开战为 0，每秒 30 帧，最早为 `-prepFrames`。所有轨道共用同一时间原点。若以出怪为 0，原循环中出怪前 90 帧的动作对应 `-90`。
+- `{"afterCastId": "a1"}` 表示紧接同轨动作 `a1`。前驱必须存在，最多有一个直接后继，引用不能成环。
