@@ -1,5 +1,6 @@
-import Endfield.Cycle
-open Squad Squad.Move
+import Endfield.Teams.TyphoeusNature.Plans
+namespace Squad.TyphoeusNature
+open Move
 
 def five : Plan := ⟨some sing, [riseShot,jue] ++ List.replicate 5 fire ++ [sheep,reset,songLink]⟩
 def nine : Plan := ⟨some sing, [riseShot] ++ List.replicate 4 fire ++
@@ -53,3 +54,5 @@ theorem best_of_candidates (p : Plan) (member : p ∈ candidates)
 #guard (report fiveFour { cancelAfter := 14 }).isSome
 #guard (report fiveFour { cancelAfter := 15 }).isNone
 #guard (report fiveFour { cancelAfter := 0 }).isSome
+
+end Squad.TyphoeusNature

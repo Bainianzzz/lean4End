@@ -1,9 +1,9 @@
 import Endfield.Operators.Typhoeus.Model
-import Endfield.Operators.Jue.Data
-import Endfield.Operators.Ardelia.Data
-import Endfield.Operators.Liino.Data
+import Endfield.Operators.Jue.Model
+import Endfield.Operators.Ardelia.Model
+import Endfield.Operators.Liino.Model
 
-namespace Squad
+namespace Squad.TyphoeusNature
 open Typhoeus
 inductive Move where
   | sing | ground | sheep | songLink | dolly | jue | riseShot | fire | reset
@@ -57,4 +57,4 @@ def spend (s : Team) (cost : Nat) : Option Team := do
   let back := boost Liino.atb_return (s.refund > s.t.frame)
   return { s with t := { s.t with sp := s.t.sp - cost + back }, refund := 0 }
 
-end Squad
+end Squad.TyphoeusNature

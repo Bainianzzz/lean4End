@@ -1,9 +1,9 @@
-import Endfield.Cycle
-open Squad Squad.Jue
+import Endfield.Teams.TyphoeusNature.Cycle
+open Squad.TyphoeusNature Squad.Jue
 
-#guard isWisdom {}
-#guard isWisdom { jueIntellect := 300, jueWill := 300 }
-#guard !(isWisdom { jueIntellect := 300, jueWill := 301 })
+#guard isWisdom (mainStat + wp_wisd) subStat
+#guard isWisdom 300 300
+#guard !(isWisdom 300 301)
 #guard Wisdom.canLink true 1 && !Wisdom.canLink false 1 && Wisdom.canLink false 2
 #guard Will.canLink 1 && !Will.canLink 0
 #guard (Wisdom.detonate 1).map (·.refund) == some 30

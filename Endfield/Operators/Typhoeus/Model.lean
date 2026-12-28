@@ -1,4 +1,4 @@
-import Endfield.Damage
+import Endfield.Core.Damage
 import Endfield.Operators.Typhoeus.Actions
 import Endfield.Operators.Typhoeus.Data
 

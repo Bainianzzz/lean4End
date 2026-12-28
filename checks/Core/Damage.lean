@@ -1,5 +1,5 @@
-import Endfield.Cycle
-open Damage Typhoeus
+import Endfield.Core.Damage
+open Damage
 
 -- §1 基础伤害、同区合并及不同区叠乘。
 #guard Damage.attack 600 400 200 (1/2) 100 == 3400
@@ -27,10 +27,3 @@ def chained : Context := { chain := 4, offControlFactor := 1/2, crit := .normal 
 #guard corrosion .one 0 1 6 == 684/100
 #guard liftPoise 100 == 15
 #guard (enemyBurnTick 6605 527 + 1/2).floor == 87
-
-def arrow := resolve { windTime := 1 }
-  { directBP := 10400, burstPct := 130, rainPct := 75, fieldBonus := 10 } { crit := .normal }
-#guard arrow.direct == panelAttack * (104/100) * (1256/1000) / 2
-#guard arrow.rain == panelAttack * (75/100) * (1256/1000) / 2
-#guard arrow.burst == panelAttack * (16/10) * (13/10) * (285/196) *
-  (156/100) * (1256/1000) * (11/10) / 2

@@ -80,3 +80,12 @@ def resting := rest { state := { arrows := 1 } } 89
 #guard resting.state.arrows == 1
 #guard (rest resting 1).state.arrows == 2
 #guard (rest resting 900).state.arrows == 4
+
+open Damage
+
+def arrow := resolve { windTime := 1 }
+  { directBP := 10400, burstPct := 130, rainPct := 75, fieldBonus := 10 } { crit := .normal }
+#guard arrow.direct == panelAttack * (104/100) * (1256/1000) / 2
+#guard arrow.rain == panelAttack * (75/100) * (1256/1000) / 2
+#guard arrow.burst == panelAttack * (16/10) * (13/10) * (285/196) *
+  (156/100) * (1256/1000) * (11/10) / 2
