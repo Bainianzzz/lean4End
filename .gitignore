@@ -1,2 +1,15 @@
+# Lake build output and downloaded AKEData tables
 .lake/
+
+# Python
 __pycache__/
+*.py[cod]
+.venv/
+
+# Local settings and editor files
+.env
+.env.local
+.DS_Store
+.idea/
+.vscode/
+*.swp
