@@ -1,5 +1,7 @@
 # lean4End 开发指南
 
+**中文** · [English](DEVELOPMENT.en.md)
+
 已有配队只想换个条件？参考[调整连携时间并重新搜索](docs/teams/TyphoeusNature.md#改变连携输入时间)。下面以[提弗洛斯自然队](Endfield/Teams/TyphoeusNature/)为例，说明如何研究新配队。
 
 ## 新增配队
@@ -31,5 +33,10 @@ lake env lean Endfield/Teams/TyphoeusNature/Search.lean
 
 仓库已包含[数据快照](data/)。仅在需要重新生成数据时使用 Python 3 和 curl，先生成干员数值，再提取动作帧。
 
-`
+```sh
+python3 scripts/snapshot.py
+python3 scripts/team_data.py
+python3 scripts/action_data.py
+```
+
 脚本会复用 `.lake/ake` 和 `.lake/actions` 中的缓存。配置表版本固定在 [snapshot.py](scripts/snapshot.py)，重跑脚本不会自动切换到新版本。动作数据的 SHA-256 变化时，先核对源文件差异。
