@@ -1,3 +1,4 @@
+import Typhoeus.Actions
 import Typhoeus.Data
 
 namespace Typhoeus
@@ -15,7 +16,7 @@ def cultivationBonus (stationed : Bool) (m : Material) : Nat :=
     | .other => 0
   else 0
 
--- 时间单位 帧（30 FPS）。空中剩余次数为零表示落地。能量与猎矢用有界类型。
+-- 时间单位 帧（30 FPS）。第五发后仍有短暂浮空衔接窗口。能量与猎矢用有界类型。
 def cap (n x : Nat) : Fin (n+1) := ⟨min n x, Nat.lt_succ_of_le (Nat.min_le_left ..)⟩
 
 structure State where
@@ -23,6 +24,7 @@ structure State where
   arrows : Fin 5 := 4 -- 首次进入副本
   frame : Nat := 0
   air : Fin 6 := 0
+  grace : Nat := 0
   rain : Fin 6 := 0
   sp : Nat := 0
   usp : Nat := 0
@@ -39,15 +41,18 @@ structure State where
   groundStage : Fin 5 := 0
   deriving Repr
 
+def airborne (s : State) : Bool := s.air > 0 || s.grace > 0
+
 def advance (s : State) (dt : Nat) : State :=
   if dt == 0 then s else
   { s with frame := s.frame + dt, comboCD := s.comboCD - dt, ultCD := s.ultCD - dt
+           grace := s.grace - dt, shield := s.shield && !(s.grace > 0 && dt ≥ s.grace)
            field := s.field - dt, guardCD := s.guardCD - dt
            windTime := s.windTime - dt, wind := if dt ≥ s.windTime then 0 else s.wind
            stacks := (s.stacks.map (· - dt)).filter (· > 0)
            weaponCD := s.weaponCD - dt, burstSeen := false }
 
-def land (s : State) : State := { s with air := 0, shield := false }
+def land (s : State) : State := { s with air := 0, grace := 0, shield := false }
 
 -- 仅用于一整段连续脱战时间，保留余帧，重新入战时清零。
 structure Rest where
@@ -75,7 +80,7 @@ def burst (s : State) (own : Bool) : State :=
 
 
 def rise (s : State) : State :=
-  { s with air := 5, shield := s.guardCD == 0, groundStage := 0 }
+  { s with air := 5, grace := 0, shield := s.guardCD == 0, groundStage := 0 }
 
 -- 受到伤害，返回百分比减伤和受击后状态。抗打断仅由护罩标记表示。
 def struck (s : State) : Nat × State :=
@@ -98,7 +103,7 @@ def hit (pct : Nat) (poise : Nat := 0) : Hit := { directBP := pct * 100, poise }
 abbrev Result := Option (State × Hit)
 
 def battle (s : State) : Result := do
-  guard (s.sp ≥ normal_skill_floating_start_cost && s.air == 0)
+  guard (s.sp ≥ normal_skill_floating_start_cost && !airborne s)
   return ({ rise s with sp := s.sp - normal_skill_floating_start_cost
                         wind := wind_grant, windTime := wind_duration },
           hit normal_skill_floating_start_atk_scale)
@@ -112,13 +117,14 @@ structure ComboTiming where
   energyGain : Option Nat := none
   deriving Repr
 
-def measuredComboTiming : ComboTiming := {}
+def measuredComboTiming : ComboTiming := { cooldownStart := some Actions.snapshot.cdStart }
 
 -- 当前为单次结算。未建模输入至结算期间的动作。
 def combo (s : State) : Result := do
   guard (s.insight == 8 && s.comboCD == 0)
   return ({ s with insight := 0, arrows := cap 4 (s.arrows.val + s.insight.val / 2)
-                   air := if s.air == 0 then 0 else 5
+                   air := if airborne s then 5 else 0
+                   grace := 0
                    field := combo_skill_persistent_time, comboCD := combo_skill_cd
                    usp := min ultimate_skillfloating_cost (s.usp + combo_skill_usp) },
           hit combo_skill_atk_scale combo_skill_poise)
@@ -159,7 +165,7 @@ def shoot (s : State) (targets : List Target) : Option (State × List (Target ×
                     usp := min ultimate_skillfloating_cost (s.usp + used.toNat * floating_attack1_usp_recover)
                     sp := s.sp + if fifth && landed then floating_attack5_atb else 0 }
   let t := if enhanced && landed then burst t true else t
-  return (if fifth then land t else t, targets.map fun e =>
+  return (if fifth then { t with grace := Actions.snapshot.finishFloating } else t, targets.map fun e =>
     ({ e with nature := e.nature - 1 },
      { directBP := base * (if paid then paidPct else 100)
        heavy := fifth
@@ -171,7 +177,7 @@ def shoot (s : State) (targets : List Target) : Option (State × List (Target ×
                        combo_skill_persistent_naturalburst_increase else 0 }))
 
 def normal (s : State) (staggered nearby jumping : Bool) (executionSP : Nat) : Result := do
-  guard (s.air == 0)
+  guard (!airborne s)
   if nearby && staggered then
     return ({ s with sp := s.sp + executionSP, groundStage := 0 }, hit power_attack_atk_scale)
   if jumping then
@@ -206,7 +212,7 @@ theorem fifth_free (s : State) (h : s.air = 1) (e : Target) :
   have idem : cap 4 s.arrows.val = s.arrows := by
     apply Fin.ext
     exact Nat.min_eq_right (Nat.le_of_lt_succ s.arrows.isLt)
-  simp [shoot, h, guard, land, burst, idem]
+  simp [shoot, h, guard, burst, idem]
   <;> split <;> rfl
 
 end Typhoeus

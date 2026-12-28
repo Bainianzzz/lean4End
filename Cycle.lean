@@ -67,7 +67,7 @@ def spend (s : Team) (cost : Nat) : Option Team := do
 
 def tyHit (s : Team) (r : Result) : Option Team := do
   let (t,h) ← r
-  return { s with t, heavy := h.heavy && !s.broken && s.target.nature == 0
+  return { s with t, heavy := s.heavy || (h.heavy && !s.broken && s.target.nature == 0)
                   damage := s.damage + (resolve s.t h (context s true) .other (musicBonus s)).total }
 
 def step (s : Team) (m : Move) : Option Team := do
@@ -144,24 +144,49 @@ def prepare (pre : Option Move) (margin : Nat) : Option Team := do
   return { x with damage := 0, t := { x.t with sp := 200 } }
 
 structure Timing where
-  gap : Nat := 15
   margin : Nat := 90
-  -- 诀战技和连携为两个输入
-  pairExtra : Nat := 15
+  -- 第五发发射至连携输入的假设间隔。必须早于 FinishFloating。
+  cancelAfter : Nat := 1
   sheepDelay : Nat := 0
   deriving Inhabited
 
+open Actions.snapshot
+
+-- 第一条允许衔接的分支，未指定输入类别与投射物飞行时间。
+def duration (s : Team) (m : Move) (next : Option Move) (timing : Timing) : Nat :=
+  match m with
+  | .ground => [attack1,attack2,attack3,attack4,attack5][s.t.groundStage.val]!.chain
+  | .riseShot => normal_skill_floating_start.chain
+  | .fire =>
+    if s.t.air == 1 && next == some reset then timing.cancelAfter
+    else [floating_attack5,floating_attack4,floating_attack3,floating_attack2,
+          floating_attack1][s.t.air.val - 1]!.chain
+  | .reset => if airborne s.t then combo_skillfloating.chain else combo_skill.chain
+  | .jue => Actions.Jue.normal_skill.chain + Actions.Jue.combo_skill.chain
+  | .sing => Actions.Liino.normal_skill.chain
+  | .songLink => Actions.Liino.combo_skill.chain
+  | .sheep => Actions.Ardelia.combo_skill.chain + timing.sheepDelay
+  | .dolly => Actions.Ardelia.normal_skill.chain
+
+def play (s : Team) (moves : List Move) (timing : Timing) : Option Team := do
+  match moves with
+  | [] => return s
+  | m :: tail =>
+    let dt := duration s m tail.head? timing
+    -- 射击用第一条发射事件，连携在按下时检测浮空，队友动作块在衔接点结算。
+    let offset := match m with
+      | .fire => if s.t.air == 1 then 0 else floating_attack1.launch.headD 1
+      | .reset | .riseShot => 0
+      | _ => dt
+    let x ← step (tick s offset) m
+    let y := tick { x with t := { x.t with sp := min 200 x.t.sp } } (dt - offset)
+    play y tail timing
+
 def run (p : Plan) (timing : Timing := {}) : Option Team := do
-  let mut s ← prepare p.preload timing.margin
-  for m in p.moves do
-    let duration := timing.gap + (if m == jue then timing.pairExtra else 0) +
-      (if m == sheep then timing.sheepDelay else 0)
-    let x ← step (tick s duration) m
-    s := { x with t := { x.t with sp := min 200 x.t.sp } }
-  guard (s.sheepEnergy > 0 && s.jueEnergy > 0 && s.songEnergy > 0 && s.t.comboCD > 0 && s.t.air == 0)
-  -- 仅等到最后一笔已建模的伤害，评分时再扣掉加载期。
-  let last := tick s (s.cage - s.t.frame)
-  return last
+  let start ← prepare p.preload timing.margin
+  let s ← play start p.moves timing
+  guard (s.sheepEnergy > 0 && s.jueEnergy > 0 && s.songEnergy > 0 && s.t.comboCD > 0)
+  return tick s (s.cage - s.t.frame)
 
 def insertions (m : Move) (xs : List Move) :=
   (List.range (xs.length + 1)).map fun i => xs.take i ++ [m] ++ xs.drop i
@@ -191,7 +216,14 @@ def plans (n : Nat) : List Plan := Id.run do
 -- 只在完整路线结算时转成千分之一伤害。
 def score (s : Team) := (s.damage * 1000).floor.toNat
 
-def candidates := [3,4,5].flatMap plans
+-- 实测可衔接的 5+4。未把未经确认的 5+5 计入候选。
+def followups : List Plan :=
+  [some sing, none].flatMap fun pre =>
+  [[songLink], [songLink,dolly], [dolly,songLink]].flatMap fun finish =>
+  let core := [riseShot] ++ List.replicate 5 fire ++ [reset,jue] ++ List.replicate 4 fire ++ [sheep] ++ finish
+  (if pre == some sing then [core] else insertions sing core).map fun xs => ⟨pre,xs⟩
+
+def candidates := [3,4,5].flatMap plans ++ followups
 
 structure Best where
   count : Nat := 0

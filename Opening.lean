@@ -38,9 +38,20 @@ def run (s : State) (events : List (Nat × Action)) : Option (State × List Row)
     let (last, rows) ← run next tail
     return (last, row :: rows)
 
+open Actions.snapshot
+
 def plan : List (Nat × Action) :=
-  [(0,.battle), (15,.shot), (30,.shot), (45,.shot), (60,.shot),
-   (75,.combo), (90,.shot), (105,.shot), (120,.shot), (135,.shot), (150,.shot)]
+  let a := normal_skill_floating_start.chain
+  let b := a + floating_attack1.chain
+  let c := b + floating_attack2.chain
+  let d := c + floating_attack3.chain
+  let reset := d + floating_attack4.chain
+  let shift := reset + combo_skillfloating.chain - a
+  let first : List (Nat × Action) :=
+    [(a + floating_attack1.launch.headD 1,.shot), (b + floating_attack2.launch.headD 1,.shot),
+     (c + floating_attack3.launch.headD 1,.shot), (d + floating_attack4.launch.headD 1,.shot)]
+  [(0,.battle)] ++ first ++ [(reset,.combo)] ++
+    first.map (fun (f,m) => (f+shift,m)) ++ [(reset+shift,.shot)]
 
 def opening := run { sp := 100 } plan
 
@@ -55,6 +66,6 @@ theorem nine_shots_eight_arrows :
     summary = some (9, 8, [1,1,1,1,1,1,1,1,0],
       [5,6,7,8,1,2,3,4,5], [0,0,0,0,10,10,10,10,10],
       [false,false,false,false,false,false,false,false,true],
-      0, 0, 495, true) := by rfl
+      0, 0, 431, true) := by rfl
 
 end Typhoeus.Opening
