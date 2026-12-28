@@ -4,10 +4,25 @@
 
 | 干员 | 武器 | 连携冷却（帧） | 连携基础回能 |
 |---|---|---:|---:|
-| [诀](https://www.akedata.wiki/?plugin=combact&id=chr_0032_lizhiyan) | 四二式·肃阵 | 540 | 10 |
+| [诀](https://www.akedata.wiki/?plugin=combact&id=chr_0032_lizhiyan) | 四二式·肃阵 | 360（智）/ 540（意） | 10 |
 | [艾尔黛拉](https://www.akedata.wiki/?plugin=combact&id=chr_0025_ardelia) | 沧溟星梦 | 510 | 10 |
 | [梨诺](https://www.akedata.wiki/?plugin=combact&id=chr_0035_liino) | 曜夜的首演 | 240 | 20 |
 | 提弗洛斯 | 寒夜幽影 | 570 | 10 |
+
+## 诀的两种形态
+
+[判定入口](../Endfield/Operators/Jue/Model.lean) 按面板取整后的智识和意志选择形态。默认智识 335、意志 164，走阵诀·智。可用 Team.jueIntellect 和 Team.jueWill 传入含武器的面板值，参见 [边界用例](../checks/Jue.lean)。
+
+| 满天赋 Lv.12 | [阵诀·智](../Endfield/Operators/Jue/Wisdom.lean) | [阵诀·意](../Endfield/Operators/Jue/Will.lean) |
+|---|---|---|
+| 判定 | 智识 ≥ 意志 | 意志 > 智识 |
+| 战技倍率 | 500% | 300%，向中心牵引 |
+| 连携触发 | 自然附着或其他法术附着至少两层 | 任意法术附着 |
+| 连携效果 | 囹圄 4 秒 | 再施加同种附着，牵引，囹圄 6 秒 |
+| 自然、寒冷脆弱 | 4% | 4% + 每点意志 0.0125%，合计最多 12% |
+| 连携冷却 | 12 秒，筹谋减 6 秒 | 18 秒 |
+
+智诀战技命中已有囹圄会提前引爆，返还 30 技力，再施加 2 秒脆弱，并追加总倍率 500% 的多段伤害。该分支单独记录，当前搜索只走战技接连携，不计二次战技。队伍只模拟单目标自然附着，不模拟牵引位移、寒冷伤害或终结技。
 
 ## 按单位时间伤害选择开场
 

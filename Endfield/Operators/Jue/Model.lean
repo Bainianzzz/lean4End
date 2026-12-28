@@ -1,25 +1,35 @@
 import Endfield.Team
 import Endfield.Operators.Jue.Actions
+import Endfield.Operators.Jue.Wisdom
+import Endfield.Operators.Jue.Will
 
-namespace Squad
+namespace Squad.Jue
 open Typhoeus Damage
 
-def jueHit (s : Team) (rate : Nat) (buff : Bool) :=
-  let atk := Damage.attack Jue.baseAtk (Jue.mainStat + Jue.wp_wisd) Jue.subStat
-    (pm Jue.wp_atk_up + musicBonus s) 0
+def isWisdom (s : Team) : Bool := s.jueIntellect.floor ≥ s.jueWill.floor
+
+def hit (s : Team) (rate : Nat) (buff : Bool) :=
+  let atk := Damage.attack baseAtk s.jueIntellect s.jueWill (pm wp_atk_up + musicBonus s) 0
   let c := context s true
-  regular { c with bonuses := [pm (boost Jue.wp_spell_dmg_up buff)] } atk (pm rate)
+  regular { c with bonuses := [pm (boost wp_spell_dmg_up (buff && isWisdom s))] } atk (pm rate)
 
-def Jue.castAndLink (s : Team) : Option Team := do
+-- 本轮动作块固定为先战技、后连携，目标从战技获得自然附着。
+def castAndLink (s : Team) : Option Team := do
   let f := s.t.frame
-  -- 智形态：战技施加自然附着，立即接连携。爆炸在囹圄结束结算。
-  guard (Jue.intellect + Jue.wp_wisd ≥ Jue.will && f ≥ s.jueReady)
-  let x ← spend s Jue.skillCost
-  let y := { x with target := { x.target with nature := x.target.nature + 1 }
-                    cage := f + Jue.link_duration, jueReady := f + Jue.linkCD
-                    jueEnergy := s.jueEnergy + Jue.link_usp }
+  guard (f ≥ s.jueReady)
+  let x ← spend s skillCost
+  let layers := x.target.nature + 1
+  let wise := isWisdom s
+  guard (if wise then Wisdom.canLink true layers else Will.canLink layers)
+  let y := { x with
+    target := { x.target with nature := if wise then layers else Will.reapply layers }
+    cage := f + if wise then Wisdom.cageFrames else Will.cageFrames
+    jueFragile := if wise then Wisdom.fragile else Will.fragile s.jueWill
+    jueReady := f + if wise then Wisdom.cooldown else Will.cooldown
+    jueBuffUntil := if wise then f + wp_duration else 0
+    jueEnergy := s.jueEnergy + link_usp }
   return { y with damage := s.damage +
-                    jueHit s Jue.skill_atk_scale_wisd false +
-                    jueHit y Jue.link_atk_scale_touch true }
+                         hit s (if wise then Wisdom.skillRate else Will.skillRate) false +
+                         hit y link_atk_scale_touch true }
 
-end Squad
+end Squad.Jue

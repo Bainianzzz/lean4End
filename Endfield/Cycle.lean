@@ -34,7 +34,7 @@ def tick (s : Team) (dt : Nat) : Team :=
   let boom := s.t.frame < s.cage && s.cage ≤ s.t.frame + dt
   let extra := if boom then
     let atBoom := { s with t := advance s.t (s.cage - s.t.frame) }
-    jueHit atBoom Jue.link_atk_scale_boom (atBoom.jueReady - Jue.linkCD + Jue.wp_duration > s.cage)
+    Jue.hit atBoom Jue.link_atk_scale_boom (s.jueBuffUntil > s.cage)
     else 0
   { s with t := advance s.t dt, damage := s.damage + extra }
 

@@ -7,7 +7,7 @@
 | 干员 | 战斗机制 | 固定数值 | 动作时间轴 |
 |---|---|---|---|
 | 提弗洛斯 | [Model](Endfield/Operators/Typhoeus/Model.lean) | [Data](Endfield/Operators/Typhoeus/Data.lean) | [Actions](Endfield/Operators/Typhoeus/Actions.lean) |
-| 诀 | [Model](Endfield/Operators/Jue/Model.lean) | [Data](Endfield/Operators/Jue/Data.lean) | [Actions](Endfield/Operators/Jue/Actions.lean) |
+| 诀 | [判定](Endfield/Operators/Jue/Model.lean) · [智诀](Endfield/Operators/Jue/Wisdom.lean) · [意诀](Endfield/Operators/Jue/Will.lean) | [Data](Endfield/Operators/Jue/Data.lean) | [Actions](Endfield/Operators/Jue/Actions.lean) |
 | 艾尔黛拉 | [Model](Endfield/Operators/Ardelia/Model.lean) | [Data](Endfield/Operators/Ardelia/Data.lean) | [Actions](Endfield/Operators/Ardelia/Actions.lean) |
 | 梨诺 | [Model](Endfield/Operators/Liino/Model.lean) | [Data](Endfield/Operators/Liino/Data.lean) | [Actions](Endfield/Operators/Liino/Actions.lean) |
 
@@ -47,6 +47,7 @@ lake build Endfield.Opening Endfield.Cycle
 lake env lean Endfield/Search.lean
 lake env lean checks/DamageChecks.lean
 lake env lean checks/Scenarios.lean
+lake env lean checks/Jue.lean
 ```
 
 如需更新 [数据快照](data/) 和各干员的 Lean 常量，在仓库根目录依次运行以下命令。前两条分别处理提弗洛斯和三位队友，最后一条读取四份快照生成动作时间轴。

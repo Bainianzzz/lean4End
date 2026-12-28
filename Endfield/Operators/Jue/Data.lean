@@ -61,4 +61,7 @@ def link_duration_wisd : Nat := 60
 def link_rate_pre : Nat := 40
 def link_atb_return_wisd : Nat := 30
 def link_display_max_spell_vul_will : Nat := 640
+def wisdomReduction : Nat := 180
+def willExtraPPM : Nat := 125
+def willCapPPM : Nat := 80000
 end Squad.Jue

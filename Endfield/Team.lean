@@ -21,6 +21,10 @@ structure Team where
   refund : Nat := 0
   fragile : Nat := 0
   dream : Nat := 0
+  jueIntellect : Rat := Jue.mainStat + Jue.wp_wisd
+  jueWill : Rat := Jue.subStat
+  jueFragile : Rat := Damage.pm Jue.link_rate_pre
+  jueBuffUntil : Nat := 0
   cage : Nat := 0
   sheepReady : Nat := 0
   songReady : Nat := 0
@@ -44,7 +48,7 @@ def context (s : Team) (natural : Bool) : Context :=
   let age := f - (s.corrosion - Ardelia.link_duration_corrupt)
   let shred := if f < s.corrosion then Damage.corrosion .one 0 (age / Data.fps) else 0
   { fragile := [pm (boost Ardelia.skill_rate_vul_base (s.fragile > f)),
-                pm (boost Jue.link_rate_pre (natural && s.cage > f))]
+                (if natural && s.cage > f then s.jueFragile else 0)]
     vulnerable := [pm (boost Ardelia.wp_spell_dmg_taken_up (s.dream > f))]
     resistance := .enemy (-shred) 0 }
 

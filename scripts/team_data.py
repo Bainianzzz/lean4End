@@ -40,6 +40,15 @@ for tag, cid in zip(["Jue","Ardelia","Liino"],["0032_lizhiyan","0025_ardelia","0
             k=b["key"]
             if k in ["spell_vul_per_will","max_spell_vul_will","heal_rate","poise"]: continue
             emit(group+"_"+k,b["value"]*(30 if "duration" in k else 1000 if "scale" in k or "rate_vul" in k or k in ["rate_pre","atk_up","heal_value"] else 1))
+    if tag == "Jue":
+        # Two condition-specific timer fields describe the same reduction.
+        mods = [v["skillParamModifier"] for v in d["talents"]["筹谋"]["dataList"]
+                if v["activeCondition"] == ["lizhiyan_wisd"]]
+        reduction, = {m["paramValue"] for m in mods if m["skillId"].endswith("_combo_skill")}
+        emit("wisdomReduction", -30 * reduction)
+        bb = {b["key"]: b["value"] for b in d["skills"][d["charId"]+"_combo_skill"]["blackboard"]}
+        emit("willExtraPPM", bb["spell_vul_per_will"] * 1_000_000)
+        emit("willCapPPM", bb["max_spell_vul_will"] * 1_000_000)
     if tag=="Liino":
         for a in d["talents"].values():
             for v in a["dataList"]:
