@@ -8,7 +8,7 @@
 
 <p align="center"><a href="README.md">中文</a> · <strong>English</strong></p>
 
-lean4End helps you analyze team compositions and skill rotations in *Arknights: Endfield* with an AI coding assistant. Explore what triggers each combo skill, where the team runs short of SP, and which actions have the biggest impact on damage.
+lean4End helps you analyze team compositions and skill rotations in *Arknights: Endfield* with an AI coding assistant.
 
 ## Getting started
 
@@ -22,7 +22,9 @@ Teams share the [damage, timing, and search modules](Endfield/Core/). For a new 
 
 ## Limitations
 
-The project currently models four operators only: Typhoeus, Jue, Ardelia, and Liino. The Typhoeus Nature team is the only complete team example. This is a hobby project for entertainment. Treat the results as model predictions, with no guarantee of in-game performance.
+- The model currently covers Typhoeus, Jue, Ardelia, and Liino. The Typhoeus Nature team is the only complete team example.
+- The model does not include operator gear data.
+- This project is for entertainment only. Its results are not gameplay recommendations.
 
 ## Example: Typhoeus Nature team
 
