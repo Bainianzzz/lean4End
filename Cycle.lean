@@ -145,7 +145,7 @@ def prepare (pre : Option Move) (margin : Nat) : Option Team := do
 
 structure Timing where
   gap : Nat := 15
-  margin : Nat := 75
+  margin : Nat := 90
   -- 诀战技和连携为两个输入
   pairExtra : Nat := 15
   sheepDelay : Nat := 0

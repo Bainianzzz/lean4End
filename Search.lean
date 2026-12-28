@@ -31,12 +31,12 @@ theorem best_of_candidates (p : Plan) (member : p ∈ candidates)
   simpa [bounded, legal] using h
 
 #guard (prepare (some sing) 0).map (·.t.sp) == some 200
-#guard (prepare (some riseShot) 75).isNone
-#guard (prepare none 75).map (·.t.frame) == some 75
-#guard (prepare (some sing) 75).map (fun s => (s.t.frame,s.t.sp,s.damage,s.music - s.t.frame)) ==
-  some (75,200,0,Liino.skill_music_duration - 75)
+#guard (prepare (some riseShot) 90).isNone
+#guard (prepare none 90).map (·.t.frame) == some 90
+#guard (prepare (some sing) 90).map (fun s => (s.t.frame,s.t.sp,s.damage,s.music - s.t.frame)) ==
+  some (90,200,0,Liino.skill_music_duration - 90)
 #guard report nine { margin := 0 } == report nine
-#guard (run nine { margin := 90 }).map (·.t.frame) == some 315
+#guard (run nine).map (·.t.frame) == some 315
 #guard (run nine { margin := Liino.skill_music_duration }).isNone
 #guard (prepare (some jue) 0).isNone
 #guard (run ⟨none,[sing,ground,ground,ground,ground,ground,sheep,dolly,songLink,
