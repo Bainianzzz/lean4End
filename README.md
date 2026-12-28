@@ -1,6 +1,12 @@
-# lean4End · 终末地配队助手
+<p align="center">
+  <img src="docs/assets/hero.png" alt="Lean4End · Lean 4 × Arknights: Endfield" width="100%">
+</p>
 
-**中文** · [English](README.en.md)
+<h1 align="center">lean4End · 终末地配队助手</h1>
+
+<p align="center">感谢终末地社区的每一位工具开发者和资料贡献者。</p>
+
+<p align="center"><strong>中文</strong> · <a href="README.en.md">English</a></p>
 
 lean4End 是面向《明日方舟：终末地》的 AI 辅助配队与排轴分析工具。你可以和 AI 编程助手一起研究一支队伍的打法，找出连携触发条件、技力瓶颈和影响伤害的关键操作。
 
@@ -37,8 +43,6 @@ lake env lean Endfield/Teams/TyphoeusNature/Search.lean
 </details>
 
 ## 数据来源与相关工具
-
-在此郑重感谢各位终末地社区工具开发者的辛勤付出
 
 | 来源或工具 | 用途 |
 | --- | --- |

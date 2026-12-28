@@ -1,6 +1,12 @@
-# lean4End · Team Planner for Arknights: Endfield
+<p align="center">
+  <img src="docs/assets/hero.png" alt="Lean4End · Lean 4 × Arknights: Endfield" width="100%">
+</p>
 
-[中文](README.md) · **English**
+<h1 align="center">lean4End · Team Planner for Arknights: Endfield</h1>
+
+<p align="center">Thank you to everyone in the Endfield community who builds tools and shares research.</p>
+
+<p align="center"><a href="README.md">中文</a> · <strong>English</strong></p>
 
 lean4End helps you analyze team compositions and skill rotations in *Arknights: Endfield* with an AI coding assistant. Explore what triggers each combo skill, where the team runs short of SP, and which actions have the biggest impact on damage.
 
@@ -37,8 +43,6 @@ lake env lean Endfield/Teams/TyphoeusNature/Search.lean
 </details>
 
 ## Data sources and tools
-
-Thanks to the Endfield community for building and maintaining these resources.
 
 | Resource | How lean4End uses it |
 | --- | --- |
