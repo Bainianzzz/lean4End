@@ -1,4 +1,4 @@
 interface:
   display_name: "Endaxis 排轴 JSON"
-  short_description: "将已有的终末地循环方案转换为可导入 Endaxis 的排轴 JSON 文件"
-  default_prompt: "用 $endaxis-json 将 docs/Rotation.md 中的推荐循环生成为 Endaxis 项目 JSON，保留原有时序。"
+  short_description: "按 Endaxis v4 格式编写排轴项目 JSON，包含干员轨道、技能和帧定位"
+  default_prompt: "用 $endaxis-json 将给定的排轴数据写成完整的 Endaxis 项目 JSON。"

@@ -1,6 +1,6 @@
 # Endaxis 排轴 JSON 格式（v4）
 
-[Rotation.md](Rotation.md) 给出已规划的循环。[endaxis.json](endaxis.json) 是已验证可导入的完整结构样例，仅含一名无武器干员。
+[完整 JSON 样例](../assets/endaxis.json) 已验证可导入，仅含一名无武器干员。
 
 ## 项目结构
 

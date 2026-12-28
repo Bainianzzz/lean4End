@@ -1,7 +1,7 @@
 # 终末地 · Lean 4 战斗模型
 
 各队打法、搜索范围与验证见[配队索引](docs/Rotation.md)。
-生成可导入的排轴文件见 [Endaxis JSON 格式](docs/Endaxis.md)。
+生成可导入的排轴文件见 [Endaxis JSON 格式](.agents/skills/endaxis-json/references/Endaxis.md)。
 
 ## 仓库导航
 
