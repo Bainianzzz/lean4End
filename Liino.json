@@ -1,0 +1,1563 @@
+{
+  "source": "https://data.akedata.wiki/public/1.7.2/12641590-7/TableCfg/",
+  "charId": "chr_0035_liino",
+  "name": "梨诺",
+  "stats": {
+    "Attribute": {
+      "attrs": [
+        {
+          "attrType": 0,
+          "attrValue": 90.0
+        },
+        {
+          "attrType": 39,
+          "attrValue": 89.81443298969072
+        },
+        {
+          "attrType": 40,
+          "attrValue": 121.49943193772384
+        },
+        {
+          "attrType": 41,
+          "attrValue": 91.85567010309278
+        },
+        {
+          "attrType": 42,
+          "attrValue": 177.95686934567692
+        },
+        {
+          "attrType": 1,
+          "attrValue": 5495.0
+        },
+        {
+          "attrType": 2,
+          "attrValue": 309.0
+        },
+        {
+          "attrType": 3,
+          "attrValue": 0.0
+        },
+        {
+          "attrType": 49,
+          "attrValue": 1.45408163265306
+        },
+        {
+          "attrType": 25,
+          "attrValue": 1.22704081632653
+        },
+        {
+          "attrType": 4,
+          "attrValue": 1.0
+        },
+        {
+          "attrType": 5,
+          "attrValue": 1.0
+        },
+        {
+          "attrType": 6,
+          "attrValue": 1.0
+        },
+        {
+          "attrType": 7,
+          "attrValue": 1.0
+        },
+        {
+          "attrType": 48,
+          "attrValue": 1.0
+        },
+        {
+          "attrType": 60,
+          "attrValue": 1.0
+        },
+        {
+          "attrType": 50,
+          "attrValue": 0.0
+        },
+        {
+          "attrType": 51,
+          "attrValue": 0.0
+        },
+        {
+          "attrType": 52,
+          "attrValue": 0.0
+        },
+        {
+          "attrType": 53,
+          "attrValue": 0.0
+        },
+        {
+          "attrType": 54,
+          "attrValue": 0.0
+        },
+        {
+          "attrType": 55,
+          "attrValue": 0.0
+        },
+        {
+          "attrType": 8,
+          "attrValue": 1.0
+        },
+        {
+          "attrType": 9,
+          "attrValue": 0.05
+        },
+        {
+          "attrType": 90,
+          "attrValue": 5.0
+        },
+        {
+          "attrType": 12,
+          "attrValue": 6.0
+        },
+        {
+          "attrType": 15,
+          "attrValue": 100.0
+        },
+        {
+          "attrType": 11,
+          "attrValue": 1.0
+        }
+      ]
+    },
+    "breakStage": 4
+  },
+  "main": 42,
+  "secondary": 40,
+  "potential": 0,
+  "trust": 4,
+  "attributeNodes": [
+    {
+      "attributeModifiers": [
+        {
+          "attrType": 42,
+          "attrValue": 10.0,
+          "modifierType": 5,
+          "modifyAttributeType": 0
+        }
+      ],
+      "breakStage": 1,
+      "customIcon": "",
+      "desc": "干员意志能力值提升10。",
+      "favorability": 60,
+      "title": "守誓"
+    },
+    {
+      "attributeModifiers": [
+        {
+          "attrType": 42,
+          "attrValue": 15.0,
+          "modifierType": 5,
+          "modifyAttributeType": 0
+        }
+      ],
+      "breakStage": 2,
+      "customIcon": "",
+      "desc": "干员意志能力值提升15。",
+      "favorability": 150,
+      "title": "守誓"
+    },
+    {
+      "attributeModifiers": [
+        {
+          "attrType": 42,
+          "attrValue": 15.0,
+          "modifierType": 5,
+          "modifyAttributeType": 0
+        }
+      ],
+      "breakStage": 3,
+      "customIcon": "",
+      "desc": "干员意志能力值提升15。",
+      "favorability": 300,
+      "title": "守誓"
+    },
+    {
+      "attributeModifiers": [
+        {
+          "attrType": 42,
+          "attrValue": 20.0,
+          "modifierType": 5,
+          "modifyAttributeType": 0
+        }
+      ],
+      "breakStage": 4,
+      "customIcon": "",
+      "desc": "干员意志能力值提升20。",
+      "favorability": 300,
+      "title": "守誓"
+    }
+  ],
+  "talents": {
+    "偶像领域": {
+      "dataList": [
+        {
+          "activeCondition": [],
+          "attachBuff": {
+            "blackboard": [],
+            "buffId": ""
+          },
+          "attachSkill": {
+            "blackboard": [],
+            "skillId": "",
+            "skillPath": ""
+          },
+          "attrModifier": {
+            "attrType": 0,
+            "attrValue": 0.0,
+            "modifierType": 0,
+            "modifyAttributeType": 0
+          },
+          "modifyType": 3,
+          "skillBbModifier": {
+            "bbKey": "talent_a",
+            "floatValue": 1.0,
+            "modifyType": 3,
+            "skillId": "chr_0035_liino_normal_skill",
+            "stringValue": ""
+          },
+          "skillParamModifier": {
+            "modifyType": 0,
+            "paramType": 0,
+            "paramValue": 0.0,
+            "skillId": ""
+          }
+        },
+        {
+          "activeCondition": [],
+          "attachBuff": {
+            "blackboard": [],
+            "buffId": ""
+          },
+          "attachSkill": {
+            "blackboard": [],
+            "skillId": "",
+            "skillPath": ""
+          },
+          "attrModifier": {
+            "attrType": 0,
+            "attrValue": 0.0,
+            "modifierType": 0,
+            "modifyAttributeType": 0
+          },
+          "modifyType": 3,
+          "skillBbModifier": {
+            "bbKey": "shelter",
+            "floatValue": -0.20000000298023224,
+            "modifyType": 3,
+            "skillId": "chr_0035_liino_normal_skill",
+            "stringValue": ""
+          },
+          "skillParamModifier": {
+            "modifyType": 0,
+            "paramType": 0,
+            "paramValue": 0.0,
+            "skillId": ""
+          }
+        },
+        {
+          "activeCondition": [],
+          "attachBuff": {
+            "blackboard": [],
+            "buffId": ""
+          },
+          "attachSkill": {
+            "blackboard": [],
+            "skillId": "",
+            "skillPath": ""
+          },
+          "attrModifier": {
+            "attrType": 0,
+            "attrValue": 0.0,
+            "modifierType": 0,
+            "modifyAttributeType": 0
+          },
+          "modifyType": 3,
+          "skillBbModifier": {
+            "bbKey": "healtaken_rate",
+            "floatValue": 0.20000000298023224,
+            "modifyType": 3,
+            "skillId": "chr_0035_liino_normal_skill",
+            "stringValue": ""
+          },
+          "skillParamModifier": {
+            "modifyType": 0,
+            "paramType": 0,
+            "paramValue": 0.0,
+            "skillId": ""
+          }
+        },
+        {
+          "activeCondition": [],
+          "attachBuff": {
+            "blackboard": [],
+            "buffId": ""
+          },
+          "attachSkill": {
+            "blackboard": [],
+            "skillId": "",
+            "skillPath": ""
+          },
+          "attrModifier": {
+            "attrType": 0,
+            "attrValue": 0.0,
+            "modifierType": 0,
+            "modifyAttributeType": 0
+          },
+          "modifyType": 3,
+          "skillBbModifier": {
+            "bbKey": "shelter_duration",
+            "floatValue": 3.0,
+            "modifyType": 3,
+            "skillId": "chr_0035_liino_normal_skill",
+            "stringValue": ""
+          },
+          "skillParamModifier": {
+            "modifyType": 0,
+            "paramType": 0,
+            "paramValue": 0.0,
+            "skillId": ""
+          }
+        },
+        {
+          "activeCondition": [],
+          "attachBuff": {
+            "blackboard": [],
+            "buffId": ""
+          },
+          "attachSkill": {
+            "blackboard": [],
+            "skillId": "",
+            "skillPath": ""
+          },
+          "attrModifier": {
+            "attrType": 0,
+            "attrValue": 0.0,
+            "modifierType": 0,
+            "modifyAttributeType": 0
+          },
+          "modifyType": 3,
+          "skillBbModifier": {
+            "bbKey": "talent_a",
+            "floatValue": 1.0,
+            "modifyType": 3,
+            "skillId": "chr_0035_liino_ultimate_skill",
+            "stringValue": ""
+          },
+          "skillParamModifier": {
+            "modifyType": 0,
+            "paramType": 0,
+            "paramValue": 0.0,
+            "skillId": ""
+          }
+        },
+        {
+          "activeCondition": [],
+          "attachBuff": {
+            "blackboard": [],
+            "buffId": ""
+          },
+          "attachSkill": {
+            "blackboard": [],
+            "skillId": "",
+            "skillPath": ""
+          },
+          "attrModifier": {
+            "attrType": 0,
+            "attrValue": 0.0,
+            "modifierType": 0,
+            "modifyAttributeType": 0
+          },
+          "modifyType": 3,
+          "skillBbModifier": {
+            "bbKey": "shelter",
+            "floatValue": -0.20000000298023224,
+            "modifyType": 3,
+            "skillId": "chr_0035_liino_ultimate_skill",
+            "stringValue": ""
+          },
+          "skillParamModifier": {
+            "modifyType": 0,
+            "paramType": 0,
+            "paramValue": 0.0,
+            "skillId": ""
+          }
+        },
+        {
+          "activeCondition": [],
+          "attachBuff": {
+            "blackboard": [],
+            "buffId": ""
+          },
+          "attachSkill": {
+            "blackboard": [],
+            "skillId": "",
+            "skillPath": ""
+          },
+          "attrModifier": {
+            "attrType": 0,
+            "attrValue": 0.0,
+            "modifierType": 0,
+            "modifyAttributeType": 0
+          },
+          "modifyType": 3,
+          "skillBbModifier": {
+            "bbKey": "healtaken_rate",
+            "floatValue": 0.20000000298023224,
+            "modifyType": 3,
+            "skillId": "chr_0035_liino_ultimate_skill",
+            "stringValue": ""
+          },
+          "skillParamModifier": {
+            "modifyType": 0,
+            "paramType": 0,
+            "paramValue": 0.0,
+            "skillId": ""
+          }
+        },
+        {
+          "activeCondition": [],
+          "attachBuff": {
+            "blackboard": [],
+            "buffId": ""
+          },
+          "attachSkill": {
+            "blackboard": [],
+            "skillId": "",
+            "skillPath": ""
+          },
+          "attrModifier": {
+            "attrType": 0,
+            "attrValue": 0.0,
+            "modifierType": 0,
+            "modifyAttributeType": 0
+          },
+          "modifyType": 3,
+          "skillBbModifier": {
+            "bbKey": "shelter_duration",
+            "floatValue": 3.0,
+            "modifyType": 3,
+            "skillId": "chr_0035_liino_ultimate_skill",
+            "stringValue": ""
+          },
+          "skillParamModifier": {
+            "modifyType": 0,
+            "paramType": 0,
+            "paramValue": 0.0,
+            "skillId": ""
+          }
+        }
+      ],
+      "desc": "<@ba.key>演唱姿态</>和<@ba.key>高歌姿态</>持续期间，范围内的干员受治疗加成<@ba.vup>+{healtaken_rate:0%}</>，受到的伤害<@ba.vup>{shelter:0%}</>, 离开范围后该效果持续{shelter_duration:0}秒。",
+      "id": "chr_0035_liino_talent_1_2"
+    },
+    "一等星的鼓舞": {
+      "dataList": [
+        {
+          "activeCondition": [],
+          "attachBuff": {
+            "blackboard": [],
+            "buffId": ""
+          },
+          "attachSkill": {
+            "blackboard": [],
+            "skillId": "",
+            "skillPath": ""
+          },
+          "attrModifier": {
+            "attrType": 0,
+            "attrValue": 0.0,
+            "modifierType": 0,
+            "modifyAttributeType": 0
+          },
+          "modifyType": 3,
+          "skillBbModifier": {
+            "bbKey": "talent_b",
+            "floatValue": 1.0,
+            "modifyType": 3,
+            "skillId": "chr_0035_liino_combo_skill",
+            "stringValue": ""
+          },
+          "skillParamModifier": {
+            "modifyType": 0,
+            "paramType": 0,
+            "paramValue": 0.0,
+            "skillId": ""
+          }
+        },
+        {
+          "activeCondition": [],
+          "attachBuff": {
+            "blackboard": [],
+            "buffId": ""
+          },
+          "attachSkill": {
+            "blackboard": [],
+            "skillId": "",
+            "skillPath": ""
+          },
+          "attrModifier": {
+            "attrType": 0,
+            "attrValue": 0.0,
+            "modifierType": 0,
+            "modifyAttributeType": 0
+          },
+          "modifyType": 3,
+          "skillBbModifier": {
+            "bbKey": "atb_return",
+            "floatValue": 10.0,
+            "modifyType": 3,
+            "skillId": "chr_0035_liino_combo_skill",
+            "stringValue": ""
+          },
+          "skillParamModifier": {
+            "modifyType": 0,
+            "paramType": 0,
+            "paramValue": 0.0,
+            "skillId": ""
+          }
+        },
+        {
+          "activeCondition": [],
+          "attachBuff": {
+            "blackboard": [],
+            "buffId": ""
+          },
+          "attachSkill": {
+            "blackboard": [],
+            "skillId": "",
+            "skillPath": ""
+          },
+          "attrModifier": {
+            "attrType": 0,
+            "attrValue": 0.0,
+            "modifierType": 0,
+            "modifyAttributeType": 0
+          },
+          "modifyType": 3,
+          "skillBbModifier": {
+            "bbKey": "atb_return_duration",
+            "floatValue": 30.0,
+            "modifyType": 3,
+            "skillId": "chr_0035_liino_combo_skill",
+            "stringValue": ""
+          },
+          "skillParamModifier": {
+            "modifyType": 0,
+            "paramType": 0,
+            "paramValue": 0.0,
+            "skillId": ""
+          }
+        }
+      ],
+      "desc": "施放连携技<@ba.key>悦心音调</>后，队伍中<@ba.pulse>电磁</>或<@ba.natur>自然</>属性的干员下次施放战技时，<#ba.return>返还</><@ba.vup>{atb_return:0}</>技力。该效果持续{atb_return_duration:0}秒，无法叠加，触发后效果结束。",
+      "id": "chr_0035_liino_talent_2_2"
+    }
+  },
+  "passiveNodes": [
+    {
+      "breakStage": 2,
+      "iconId": "icon_talent_liino_01",
+      "index": 0,
+      "level": 2,
+      "name": "偶像领域",
+      "talentEffectId": "chr_0035_liino_talent_1_2"
+    },
+    {
+      "breakStage": 3,
+      "iconId": "icon_talent_liino_02",
+      "index": 1,
+      "level": 2,
+      "name": "一等星的鼓舞",
+      "talentEffectId": "chr_0035_liino_talent_2_2"
+    }
+  ],
+  "factory": [
+    {
+      "desc": "进驻会客室时，舱室内干员心情消耗降低18%",
+      "effectType": 1,
+      "icon": "facskill_spaceship_guestroom_power_consume",
+      "id": "spaceship_skill_chr_0035_liino_1_2",
+      "level": 2,
+      "name": "偶像的热忱·γ",
+      "parameters": [
+        {
+          "realType": 0,
+          "valueBoolList": null,
+          "valueFloatList": [
+            0.18000000715255737
+          ],
+          "valueIntList": null,
+          "valueStringList": [
+            "0.18"
+          ],
+          "valueType": 0,
+          "valueVector3": null
+        }
+      ],
+      "roomType": 5,
+      "skillNamePostfix": "γ",
+      "sortId": 114,
+      "talentName": "偶像的热忱",
+      "index": 0
+    },
+    {
+      "desc": "进驻总控中枢时，所有干员心情恢复提升16%",
+      "effectType": 0,
+      "icon": "facskill_spaceship_physical_power",
+      "id": "spaceship_skill_chr_0035_liino_2_2",
+      "level": 2,
+      "name": "演出余韵·γ",
+      "parameters": [
+        {
+          "realType": 0,
+          "valueBoolList": null,
+          "valueFloatList": [
+            0.1599999964237213
+          ],
+          "valueIntList": null,
+          "valueStringList": [
+            "0.16"
+          ],
+          "valueType": 0,
+          "valueVector3": null
+        }
+      ],
+      "roomType": 0,
+      "skillNamePostfix": "γ",
+      "sortId": 116,
+      "talentName": "演出余韵",
+      "index": 1
+    }
+  ],
+  "groups": {
+    "chr_0035_liino_ComboSkill": {
+      "conditionDesc1": "",
+      "conditionDesc2": "",
+      "conditionDescInactive1": "",
+      "conditionDescInactive2": "",
+      "conditionIcon1": "",
+      "conditionIcon2": "",
+      "conditionId1": "",
+      "conditionId2": "",
+      "conditionName1": "",
+      "conditionName2": "",
+      "conditionPostDesc1": "",
+      "conditionPostDesc2": "",
+      "desc": "<@ba.key>演唱姿态</>期间，当有敌人被施加<#ba.spellstatus>法术异常</>或<#ba.spellstatus>法术异常</>被<#ba.consume>消耗</>时可以发动。\n对敌人造成<@ba.pulse>电磁伤害</>，<@ba.heal>治疗</>主控干员，并额外获得终结技能量。\n施放连携技<@ba.key>悦心音调</>，不会打断<@ba.key>演唱姿态</>。",
+      "icon": "icon_combo_skill_liino_01",
+      "name": "悦心音调",
+      "skillGroupId": "chr_0035_liino_ComboSkill",
+      "skillGroupType": 3,
+      "skillIdList": [
+        "chr_0035_liino_combo_skill"
+      ]
+    },
+    "chr_0035_liino_NormalAttack": {
+      "conditionDesc1": "",
+      "conditionDesc2": "",
+      "conditionDescInactive1": "",
+      "conditionDescInactive2": "",
+      "conditionIcon1": "",
+      "conditionIcon2": "",
+      "conditionId1": "",
+      "conditionId2": "",
+      "conditionName1": "",
+      "conditionName2": "",
+      "conditionPostDesc1": "",
+      "conditionPostDesc2": "",
+      "desc": "普通攻击：\n对敌人进行至多5段攻击，造成<@ba.pulse>电磁伤害</>。作为主控干员时，<#ba.lastcombo>重击</>会造成<@ba.poise>{poise:0}</>点失衡。\n\n下落攻击：\n处于空中时使用普通攻击，会下落并攻击附近敌人，造成<@ba.pulse>电磁伤害</>。\n\n处决攻击：\n附近有敌人处于失衡状态时使用普通攻击，将处决该敌人，造成大量<@ba.pulse>电磁伤害</>并恢复一定技力。",
+      "icon": "icon_attack_lance",
+      "name": "怦然星动",
+      "skillGroupId": "chr_0035_liino_NormalAttack",
+      "skillGroupType": 0,
+      "skillIdList": [
+        "chr_0035_liino_attack1",
+        "chr_0035_liino_attack2",
+        "chr_0035_liino_attack3",
+        "chr_0035_liino_attack4",
+        "chr_0035_liino_attack5",
+        "chr_0035_liino_power_attack",
+        "chr_0035_liino_plunging_attack_end"
+      ]
+    },
+    "chr_0035_liino_NormalSkill": {
+      "conditionDesc1": "",
+      "conditionDesc2": "",
+      "conditionDescInactive1": "",
+      "conditionDescInactive2": "",
+      "conditionIcon1": "",
+      "conditionIcon2": "",
+      "conditionId1": "",
+      "conditionId2": "",
+      "conditionName1": "",
+      "conditionName2": "",
+      "conditionPostDesc1": "",
+      "conditionPostDesc2": "",
+      "desc": "对敌人造成<@ba.pulse>电磁伤害</>，随后进入<@ba.key>演唱姿态</>，期间若附近有敌人，则每隔一段时间追加攻击，对敌人造成<@ba.pulse>电磁伤害</>。\n<@ba.key>演唱姿态</>：持续期间提升全队攻击力，并在进入战斗后持续<@ba.heal>治疗</>范围内干员。\n<@ba.info>持续期间战技替换为姿态中止，施放将提前结束演唱姿态且不消耗技力，战技进入短暂冷却。</>",
+      "icon": "icon_skill_liino_01",
+      "name": "闪耀焦点",
+      "skillGroupId": "chr_0035_liino_NormalSkill",
+      "skillGroupType": 1,
+      "skillIdList": [
+        "chr_0035_liino_normal_skill",
+        "chr_0035_liino_normal_skill_end",
+        "chr_0035_liino_normal_skill_combo"
+      ]
+    },
+    "chr_0035_liino_UltimateSkill": {
+      "conditionDesc1": "",
+      "conditionDesc2": "",
+      "conditionDescInactive1": "",
+      "conditionDescInactive2": "",
+      "conditionIcon1": "",
+      "conditionIcon2": "",
+      "conditionId1": "",
+      "conditionId2": "",
+      "conditionName1": "",
+      "conditionName2": "",
+      "conditionPostDesc1": "",
+      "conditionPostDesc2": "",
+      "desc": "<@ba.heal>治疗</>全队，同时进入<@ba.key>高歌姿态</>，持续释放舞台焰火造成<@ba.pulse>电磁伤害</>，随后引发<@ba.key>华彩爆点</>，对大范围内的敌人造成<@ba.pulse>电磁伤害</>，并强制施加<#ba.conduct>导电</>。\n<@ba.key>高歌姿态</>：代替<@ba.key>演唱姿态</>，持续期间提升全队攻击力，并施加受意志提升的<#ba.pulseenhance>电磁增幅</>和<#ba.naturalenhance>自然增幅</>。歌声对范围内的敌人持续造成<@ba.pulse>电磁伤害</>，并持续<@ba.heal>治疗</>范围内的友方干员。结束时，对范围内敌人造成3倍单次歌声伤害，并为全队回复3倍单次治疗量的生命值，提前结束时该效果不会生效。\n<@ba.info>持续期间战技替换为姿态中止，施放将提前结束高歌姿态且不消耗技力。</>",
+      "icon": "icon_ultimate_skill_liino_01",
+      "name": "晨星的协奏曲",
+      "skillGroupId": "chr_0035_liino_UltimateSkill",
+      "skillGroupType": 2,
+      "skillIdList": [
+        "chr_0035_liino_ultimate_skill"
+      ]
+    }
+  },
+  "skills": {
+    "chr_0035_liino_combo_skill": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 1.350000023841858,
+          "valueStr": ""
+        },
+        {
+          "key": "atk_scale_2",
+          "value": 2.25,
+          "valueStr": ""
+        },
+        {
+          "key": "display_atk_scale",
+          "value": 3.5999999046325684,
+          "valueStr": ""
+        },
+        {
+          "key": "poise",
+          "value": 5.0,
+          "valueStr": ""
+        },
+        {
+          "key": "usp",
+          "value": 20.0,
+          "valueStr": ""
+        },
+        {
+          "key": "heal_rate",
+          "value": 162.0,
+          "valueStr": ""
+        },
+        {
+          "key": "heal_value",
+          "value": 0.3799999952316284,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 8.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 3,
+      "iconId": "icon_combo_skill_liino_01",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0035_liino_combo_skill",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "360%",
+          "name": "伤害倍率"
+        },
+        {
+          "conditionId": "",
+          "desc": "5",
+          "name": "失衡值"
+        },
+        {
+          "conditionId": "",
+          "desc": "20",
+          "name": "获得终结技能量"
+        },
+        {
+          "conditionId": "",
+          "desc": "162",
+          "name": "基础治疗值"
+        },
+        {
+          "conditionId": "",
+          "desc": "0.38",
+          "name": "每点敏捷增加的治疗值"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0035_liino_attack1": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 0.20999999344348907,
+          "valueStr": ""
+        },
+        {
+          "key": "display_atk_scale",
+          "value": 0.41999998688697815,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 3,
+      "iconId": "icon_attack_lance",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0035_liino_attack1",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "42%",
+          "name": "普攻第一段倍率"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0035_liino_attack2": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 0.11999999731779099,
+          "valueStr": ""
+        },
+        {
+          "key": "display_atk_scale",
+          "value": 0.6000000238418579,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 3,
+      "iconId": "icon_attack_lance",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0035_liino_attack2",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "60%",
+          "name": "普攻第二段倍率"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0035_liino_attack3": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 0.5,
+          "valueStr": ""
+        },
+        {
+          "key": "atk_scale_2",
+          "value": 0.019999999552965164,
+          "valueStr": ""
+        },
+        {
+          "key": "display_atk_scale",
+          "value": 0.6000000238418579,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 3,
+      "iconId": "icon_attack_lance",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0035_liino_attack3",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "60%",
+          "name": "普攻第三段倍率"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0035_liino_attack4": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 0.08100000023841858,
+          "valueStr": ""
+        },
+        {
+          "key": "display_atk_scale",
+          "value": 0.8100000023841858,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 3,
+      "iconId": "icon_attack_lance",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0035_liino_attack4",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "81%",
+          "name": "普攻第四段倍率"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0035_liino_attack5": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 1.0,
+          "valueStr": ""
+        },
+        {
+          "key": "poise",
+          "value": 19.0,
+          "valueStr": ""
+        },
+        {
+          "key": "atb",
+          "value": 20.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 3,
+      "iconId": "icon_attack_lance",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0035_liino_attack5",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "100%",
+          "name": "普攻第五段倍率"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0035_liino_power_attack": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 9.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 3,
+      "iconId": "icon_attack_lance",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0035_liino_power_attack",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "900%",
+          "name": "处决攻击倍率"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0035_liino_plunging_attack_end": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 1.440000057220459,
+          "valueStr": ""
+        },
+        {
+          "key": "atk_scale_2",
+          "value": 0.36000001430511475,
+          "valueStr": ""
+        },
+        {
+          "key": "display_atk_scale",
+          "value": 1.7999999523162842,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 3,
+      "iconId": "icon_attack_lance",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0035_liino_plunging_attack_end",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "180%",
+          "name": "下落攻击倍率"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0035_liino_normal_skill": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 0.4000000059604645,
+          "valueStr": ""
+        },
+        {
+          "key": "atk_scale_2",
+          "value": 0.20000000298023224,
+          "valueStr": ""
+        },
+        {
+          "key": "atk_scale_3",
+          "value": 0.6000000238418579,
+          "valueStr": ""
+        },
+        {
+          "key": "display_atk_scale",
+          "value": 2.4000000953674316,
+          "valueStr": ""
+        },
+        {
+          "key": "atk_up",
+          "value": 0.10000000149011612,
+          "valueStr": ""
+        },
+        {
+          "key": "display_atk_scale_2",
+          "value": 1.2000000476837158,
+          "valueStr": ""
+        },
+        {
+          "key": "heal_rate",
+          "value": 40.5,
+          "valueStr": ""
+        },
+        {
+          "key": "heal_value",
+          "value": 0.09000000357627869,
+          "valueStr": ""
+        },
+        {
+          "key": "music_trigger",
+          "value": 3.0,
+          "valueStr": ""
+        },
+        {
+          "key": "music_duration",
+          "value": 60.0,
+          "valueStr": ""
+        },
+        {
+          "key": "poise",
+          "value": 0.5,
+          "valueStr": ""
+        },
+        {
+          "key": "display_poise",
+          "value": 3.0,
+          "valueStr": ""
+        },
+        {
+          "key": "atk_trigger",
+          "value": 10.0,
+          "valueStr": ""
+        },
+        {
+          "key": "atb_return",
+          "value": 0.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 1,
+      "costValue": 25.0,
+      "description": "",
+      "iconBgType": 3,
+      "iconId": "icon_skill_liino_01",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0035_liino_normal_skill",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "240%",
+          "name": "初次伤害倍率"
+        },
+        {
+          "conditionId": "",
+          "desc": "120%",
+          "name": "追加攻击伤害倍率"
+        },
+        {
+          "conditionId": "",
+          "desc": "10",
+          "name": "追加攻击间隔时间（秒）"
+        },
+        {
+          "conditionId": "",
+          "desc": "3",
+          "name": "歌声间隔时间（秒）"
+        },
+        {
+          "conditionId": "",
+          "desc": "60",
+          "name": "演唱姿态持续时间（秒）"
+        },
+        {
+          "conditionId": "",
+          "desc": "10%",
+          "name": "攻击力提升"
+        },
+        {
+          "conditionId": "",
+          "desc": "41",
+          "name": "基础治疗值"
+        },
+        {
+          "conditionId": "",
+          "desc": "0.09",
+          "name": "每点敏捷增加的治疗值"
+        },
+        {
+          "conditionId": "",
+          "desc": "3",
+          "name": "失衡值"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0035_liino_normal_skill_end": {
+      "blackboard": [],
+      "coolDown": 0.0,
+      "costType": 1,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 3,
+      "iconId": "icon_skill_liino_02",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0035_liino_normal_skill_end",
+      "skillName": "",
+      "subDescDataList": [],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0035_liino_normal_skill_combo": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 0.4000000059604645,
+          "valueStr": ""
+        },
+        {
+          "key": "atk_scale_2",
+          "value": 0.20000000298023224,
+          "valueStr": ""
+        },
+        {
+          "key": "atk_scale_3",
+          "value": 0.6000000238418579,
+          "valueStr": ""
+        },
+        {
+          "key": "display_atk_scale",
+          "value": 2.4000000953674316,
+          "valueStr": ""
+        },
+        {
+          "key": "atk_up",
+          "value": 0.07999999821186066,
+          "valueStr": ""
+        },
+        {
+          "key": "display_atk_scale_2",
+          "value": 1.2000000476837158,
+          "valueStr": ""
+        },
+        {
+          "key": "heal_rate",
+          "value": 40.5,
+          "valueStr": ""
+        },
+        {
+          "key": "heal_value",
+          "value": 0.09000000357627869,
+          "valueStr": ""
+        },
+        {
+          "key": "music_trigger",
+          "value": 3.0,
+          "valueStr": ""
+        },
+        {
+          "key": "music_duration",
+          "value": 60.0,
+          "valueStr": ""
+        },
+        {
+          "key": "poise",
+          "value": 2.0,
+          "valueStr": ""
+        },
+        {
+          "key": "display_poise",
+          "value": 12.0,
+          "valueStr": ""
+        },
+        {
+          "key": "music_trigger",
+          "value": 3.0,
+          "valueStr": ""
+        },
+        {
+          "key": "atk_trigger",
+          "value": 10.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 1,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 3,
+      "iconId": "icon_skill_liino_01",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0035_liino_normal_skill_combo",
+      "skillName": "",
+      "subDescDataList": [],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0035_liino_ultimate_skill": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 0.1599999964237213,
+          "valueStr": ""
+        },
+        {
+          "key": "atk_scale_2",
+          "value": 6.400000095367432,
+          "valueStr": ""
+        },
+        {
+          "key": "atk_scale_3",
+          "value": 0.6000000238418579,
+          "valueStr": ""
+        },
+        {
+          "key": "display_atk_scale",
+          "value": 3.200000047683716,
+          "valueStr": ""
+        },
+        {
+          "key": "ultmusic_trigger",
+          "value": 1.5,
+          "valueStr": ""
+        },
+        {
+          "key": "poise",
+          "value": 20.0,
+          "valueStr": ""
+        },
+        {
+          "key": "ultheal_rate",
+          "value": 81.0,
+          "valueStr": ""
+        },
+        {
+          "key": "ultheal_value",
+          "value": 0.1899999976158142,
+          "valueStr": ""
+        },
+        {
+          "key": "atk_up",
+          "value": 0.10000000149011612,
+          "valueStr": ""
+        },
+        {
+          "key": "will_up",
+          "value": 0.00039999998989515007,
+          "valueStr": ""
+        },
+        {
+          "key": "will_max",
+          "value": 0.6000000238418579,
+          "valueStr": ""
+        },
+        {
+          "key": "ultmusic_duration",
+          "value": 15.0,
+          "valueStr": ""
+        },
+        {
+          "key": "finish_duration",
+          "value": 0.0,
+          "valueStr": ""
+        },
+        {
+          "key": "ultheal03_rate",
+          "value": 729.0,
+          "valueStr": ""
+        },
+        {
+          "key": "ultheal03_value",
+          "value": 1.7000000476837158,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 20.0,
+      "costType": 0,
+      "costValue": 160.0,
+      "description": "",
+      "iconBgType": 3,
+      "iconId": "icon_ultimate_skill_liino_01",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0035_liino_ultimate_skill",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "320%",
+          "name": "舞台焰火伤害倍率"
+        },
+        {
+          "conditionId": "",
+          "desc": "640%",
+          "name": "华彩爆点伤害倍率"
+        },
+        {
+          "conditionId": "",
+          "desc": "10%",
+          "name": "攻击力提升"
+        },
+        {
+          "conditionId": "",
+          "desc": "0.04%",
+          "name": "每点意志提升的增幅效果"
+        },
+        {
+          "conditionId": "",
+          "desc": "60%",
+          "name": "意志提升的增幅上限"
+        },
+        {
+          "conditionId": "",
+          "desc": "729",
+          "name": "初次治疗基础治疗值"
+        },
+        {
+          "conditionId": "",
+          "desc": "1.7",
+          "name": "每点敏捷增加的治疗值"
+        },
+        {
+          "conditionId": "",
+          "desc": "60%",
+          "name": "单次歌声伤害倍率"
+        },
+        {
+          "conditionId": "",
+          "desc": "81",
+          "name": "单次基础治疗值"
+        },
+        {
+          "conditionId": "",
+          "desc": "0.19",
+          "name": "每点敏捷增加的治疗值"
+        },
+        {
+          "conditionId": "",
+          "desc": "1.5",
+          "name": "歌声间隔时间（秒）"
+        },
+        {
+          "conditionId": "",
+          "desc": "15",
+          "name": "高歌姿态持续时间（秒）"
+        },
+        {
+          "conditionId": "",
+          "desc": "20",
+          "name": "华彩爆点失衡值"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    }
+  },
+  "recommended": {
+    "charId": "chr_0035_liino",
+    "weaponIds1": [
+      "wpn_lance_0014",
+      "wpn_lance_0016"
+    ],
+    "weaponIds2": [
+      "wpn_lance_0011"
+    ],
+    "weaponIds3": []
+  },
+  "weaponId": "wpn_lance_0014",
+  "weaponName": "曜夜的首演",
+  "weaponStats": {
+    "baseAtk": 500,
+    "lvUpExp": 0,
+    "lvUpGold": 0,
+    "weaponLv": 90
+  },
+  "weaponSkills": [
+    {
+      "blackboard": [
+        {
+          "key": "will",
+          "value": 116.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "意志<@ba.vup>+{will}</>",
+      "iconBgType": 0,
+      "iconId": "",
+      "level": 7,
+      "maxChargeTime": 1,
+      "skillId": "wpn_attr_will_high",
+      "skillName": "意志提升·大",
+      "subDescDataList": [],
+      "tagId": "attr_will",
+      "useSkillGroupIcon": false
+    },
+    {
+      "blackboard": [
+        {
+          "key": "heal",
+          "value": 0.3452380895614624,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "治疗效率<@ba.vup>+{heal:0.0%}</>",
+      "iconBgType": 0,
+      "iconId": "",
+      "level": 7,
+      "maxChargeTime": 1,
+      "skillId": "wpn_sp_attr_heal_high",
+      "skillName": "治疗效率提升·大",
+      "subDescDataList": [],
+      "tagId": "attr_heal",
+      "useSkillGroupIcon": false
+    },
+    {
+      "blackboard": [
+        {
+          "key": "primary_attr_up",
+          "value": 0.25600001215934753,
+          "valueStr": ""
+        },
+        {
+          "key": "atk_up",
+          "value": 0.0560000017285347,
+          "valueStr": ""
+        },
+        {
+          "key": "duration",
+          "value": 20.0,
+          "valueStr": ""
+        },
+        {
+          "key": "max_stack",
+          "value": 4.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "主能力<@ba.vup>+{primary_attr_up:0.0%}</>。\n装备者通过自身技能治疗小队内其他干员时，受到装备者治疗的干员攻击力<@ba.vup>+{atk_up:0.0%}</>，持续{duration:0}秒。\n<@ba.info>同名效果最多叠加{max_stack:0}层，每层单独计算持续时间，每名干员每0.1秒最多获得一次该效果。</>",
+      "iconBgType": 0,
+      "iconId": "",
+      "level": 4,
+      "maxChargeTime": 1,
+      "skillId": "sk_wpn_lance_0014",
+      "skillName": "医疗·闪耀帷幕",
+      "subDescDataList": [],
+      "tagId": "heal",
+      "useSkillGroupIcon": false
+    }
+  ],
+  "weaponPotential": 0,
+  "gemRanks": [
+    4,
+    4,
+    3
+  ],
+  "gemTags": [
+    "attr_will",
+    "attr_heal",
+    "heal"
+  ],
+  "gemNames": [
+    "意志提升",
+    "治疗效率提升",
+    "医疗"
+  ]
+}

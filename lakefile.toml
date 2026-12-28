@@ -1,0 +1,11 @@
+name = "lean4End"
+defaultTargets = ["Opening", "Cycle"]
+
+[[lean_lib]]
+name = "Typhoeus"
+
+[[lean_lib]]
+name = "Opening"
+
+[[lean_lib]]
+name = "Cycle"

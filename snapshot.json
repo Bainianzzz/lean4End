@@ -1,0 +1,1538 @@
+{
+  "source": "https://data.akedata.wiki/public/1.7.2/12641590-7/TableCfg/",
+  "charId": "chr_0034_typhoea",
+  "name": "提弗洛斯",
+  "stats": {
+    "Attribute": {
+      "attrs": [
+        {
+          "attrType": 0,
+          "attrValue": 90.0
+        },
+        {
+          "attrType": 39,
+          "attrValue": 97.97938144329896
+        },
+        {
+          "attrType": 40,
+          "attrValue": 174.92341678939664
+        },
+        {
+          "attrType": 41,
+          "attrValue": 99.0
+        },
+        {
+          "attrType": 42,
+          "attrValue": 119.27490006311832
+        },
+        {
+          "attrType": 1,
+          "attrValue": 5495.0
+        },
+        {
+          "attrType": 2,
+          "attrValue": 312.0
+        },
+        {
+          "attrType": 3,
+          "attrValue": 0.0
+        },
+        {
+          "attrType": 49,
+          "attrValue": 1.45408163265306
+        },
+        {
+          "attrType": 25,
+          "attrValue": 1.22704081632653
+        },
+        {
+          "attrType": 4,
+          "attrValue": 1.0
+        },
+        {
+          "attrType": 5,
+          "attrValue": 1.0
+        },
+        {
+          "attrType": 6,
+          "attrValue": 1.0
+        },
+        {
+          "attrType": 7,
+          "attrValue": 1.0
+        },
+        {
+          "attrType": 48,
+          "attrValue": 1.0
+        },
+        {
+          "attrType": 60,
+          "attrValue": 1.0
+        },
+        {
+          "attrType": 50,
+          "attrValue": 0.0
+        },
+        {
+          "attrType": 51,
+          "attrValue": 0.0
+        },
+        {
+          "attrType": 52,
+          "attrValue": 0.0
+        },
+        {
+          "attrType": 53,
+          "attrValue": 0.0
+        },
+        {
+          "attrType": 54,
+          "attrValue": 0.0
+        },
+        {
+          "attrType": 55,
+          "attrValue": 0.0
+        },
+        {
+          "attrType": 8,
+          "attrValue": 1.0
+        },
+        {
+          "attrType": 9,
+          "attrValue": 0.05
+        },
+        {
+          "attrType": 90,
+          "attrValue": 11.0
+        },
+        {
+          "attrType": 12,
+          "attrValue": 12.0
+        },
+        {
+          "attrType": 15,
+          "attrValue": 100.0
+        },
+        {
+          "attrType": 11,
+          "attrValue": 1.0
+        }
+      ]
+    },
+    "breakStage": 4
+  },
+  "main": 40,
+  "secondary": 42,
+  "potential": 0,
+  "trust": 4,
+  "attributeNodes": [
+    {
+      "attributeModifiers": [
+        {
+          "attrType": 40,
+          "attrValue": 10.0,
+          "modifierType": 5,
+          "modifyAttributeType": 0
+        }
+      ],
+      "breakStage": 1,
+      "customIcon": "",
+      "desc": "干员敏捷能力值提升10。",
+      "favorability": 60,
+      "title": "游刃"
+    },
+    {
+      "attributeModifiers": [
+        {
+          "attrType": 40,
+          "attrValue": 15.0,
+          "modifierType": 5,
+          "modifyAttributeType": 0
+        }
+      ],
+      "breakStage": 2,
+      "customIcon": "",
+      "desc": "干员敏捷能力值提升15。",
+      "favorability": 150,
+      "title": "游刃"
+    },
+    {
+      "attributeModifiers": [
+        {
+          "attrType": 40,
+          "attrValue": 15.0,
+          "modifierType": 5,
+          "modifyAttributeType": 0
+        }
+      ],
+      "breakStage": 3,
+      "customIcon": "",
+      "desc": "干员敏捷能力值提升15。",
+      "favorability": 300,
+      "title": "游刃"
+    },
+    {
+      "attributeModifiers": [
+        {
+          "attrType": 40,
+          "attrValue": 20.0,
+          "modifierType": 5,
+          "modifyAttributeType": 0
+        }
+      ],
+      "breakStage": 4,
+      "customIcon": "",
+      "desc": "干员敏捷能力值提升20。",
+      "favorability": 300,
+      "title": "游刃"
+    }
+  ],
+  "talents": {
+    "猎物清点": {
+      "dataList": [
+        {
+          "activeCondition": [],
+          "attachBuff": {
+            "blackboard": [
+              {
+                "key": "arrow_recover_time",
+                "value": 3.0,
+                "valueStr": ""
+              },
+              {
+                "key": "energy_enterfight",
+                "value": 4.0,
+                "valueStr": ""
+              }
+            ],
+            "buffId": "buff_chr_0034_typhoea_passive_arrowrecover"
+          },
+          "attachSkill": {
+            "blackboard": [],
+            "skillId": "",
+            "skillPath": ""
+          },
+          "attrModifier": {
+            "attrType": 0,
+            "attrValue": 0.0,
+            "modifierType": 0,
+            "modifyAttributeType": 0
+          },
+          "modifyType": 5,
+          "skillBbModifier": {
+            "bbKey": "",
+            "floatValue": 0.0,
+            "modifyType": 0,
+            "skillId": "",
+            "stringValue": ""
+          },
+          "skillParamModifier": {
+            "modifyType": 0,
+            "paramType": 0,
+            "paramValue": 0.0,
+            "skillId": ""
+          }
+        },
+        {
+          "activeCondition": [],
+          "attachBuff": {
+            "blackboard": [],
+            "buffId": ""
+          },
+          "attachSkill": {
+            "blackboard": [],
+            "skillId": "",
+            "skillPath": ""
+          },
+          "attrModifier": {
+            "attrType": 0,
+            "attrValue": 0.0,
+            "modifierType": 0,
+            "modifyAttributeType": 0
+          },
+          "modifyType": 3,
+          "skillBbModifier": {
+            "bbKey": "atk_scale_enhence",
+            "floatValue": 1.600000023841858,
+            "modifyType": 3,
+            "skillId": "chr_0034_typhoea_floating_attack1",
+            "stringValue": ""
+          },
+          "skillParamModifier": {
+            "modifyType": 0,
+            "paramType": 0,
+            "paramValue": 0.0,
+            "skillId": ""
+          }
+        },
+        {
+          "activeCondition": [],
+          "attachBuff": {
+            "blackboard": [],
+            "buffId": ""
+          },
+          "attachSkill": {
+            "blackboard": [],
+            "skillId": "",
+            "skillPath": ""
+          },
+          "attrModifier": {
+            "attrType": 0,
+            "attrValue": 0.0,
+            "modifierType": 0,
+            "modifyAttributeType": 0
+          },
+          "modifyType": 3,
+          "skillBbModifier": {
+            "bbKey": "atk_scale_enhence",
+            "floatValue": 1.600000023841858,
+            "modifyType": 3,
+            "skillId": "chr_0034_typhoea_floating_attack2",
+            "stringValue": ""
+          },
+          "skillParamModifier": {
+            "modifyType": 0,
+            "paramType": 0,
+            "paramValue": 0.0,
+            "skillId": ""
+          }
+        },
+        {
+          "activeCondition": [],
+          "attachBuff": {
+            "blackboard": [],
+            "buffId": ""
+          },
+          "attachSkill": {
+            "blackboard": [],
+            "skillId": "",
+            "skillPath": ""
+          },
+          "attrModifier": {
+            "attrType": 0,
+            "attrValue": 0.0,
+            "modifierType": 0,
+            "modifyAttributeType": 0
+          },
+          "modifyType": 3,
+          "skillBbModifier": {
+            "bbKey": "atk_scale_enhence",
+            "floatValue": 1.600000023841858,
+            "modifyType": 3,
+            "skillId": "chr_0034_typhoea_floating_attack3",
+            "stringValue": ""
+          },
+          "skillParamModifier": {
+            "modifyType": 0,
+            "paramType": 0,
+            "paramValue": 0.0,
+            "skillId": ""
+          }
+        },
+        {
+          "activeCondition": [],
+          "attachBuff": {
+            "blackboard": [],
+            "buffId": ""
+          },
+          "attachSkill": {
+            "blackboard": [],
+            "skillId": "",
+            "skillPath": ""
+          },
+          "attrModifier": {
+            "attrType": 0,
+            "attrValue": 0.0,
+            "modifierType": 0,
+            "modifyAttributeType": 0
+          },
+          "modifyType": 3,
+          "skillBbModifier": {
+            "bbKey": "atk_scale_enhence",
+            "floatValue": 1.600000023841858,
+            "modifyType": 3,
+            "skillId": "chr_0034_typhoea_floating_attack4",
+            "stringValue": ""
+          },
+          "skillParamModifier": {
+            "modifyType": 0,
+            "paramType": 0,
+            "paramValue": 0.0,
+            "skillId": ""
+          }
+        },
+        {
+          "activeCondition": [],
+          "attachBuff": {
+            "blackboard": [],
+            "buffId": ""
+          },
+          "attachSkill": {
+            "blackboard": [],
+            "skillId": "",
+            "skillPath": ""
+          },
+          "attrModifier": {
+            "attrType": 0,
+            "attrValue": 0.0,
+            "modifierType": 0,
+            "modifyAttributeType": 0
+          },
+          "modifyType": 3,
+          "skillBbModifier": {
+            "bbKey": "atk_scale_enhence",
+            "floatValue": 1.600000023841858,
+            "modifyType": 3,
+            "skillId": "chr_0034_typhoea_floating_attack5",
+            "stringValue": ""
+          },
+          "skillParamModifier": {
+            "modifyType": 0,
+            "paramType": 0,
+            "paramValue": 0.0,
+            "skillId": ""
+          }
+        }
+      ],
+      "desc": "每当敌人触发<#ba.naturalburst>自然爆发</>的时候，获得1点<#ba.arrowenergy>启示</>。消耗<#ba.arrownum>猎矢</>强化的攻击，造成的伤害提升至原本的<@ba.vup>{atk_scale_enhence:0.0}</>倍。\n进入战斗时，立刻获得<@ba.vup>{energy_enterfight:0}</>点<#ba.arrowenergy>启示</>。\n<#ba.arrownum>猎矢</>上限为4枚，<#ba.arrowenergy>启示</>上限为8点。\n<@ba.info>同一时间内多名敌人受到自然爆发时，仅视为单个敌人受到自然爆发，并获得对应数量的启示。</>",
+      "id": "chr_0034_typhoea_talent_1_3"
+    },
+    "猎手的专注": {
+      "dataList": [
+        {
+          "activeCondition": [],
+          "attachBuff": {
+            "blackboard": [
+              {
+                "key": "damage_resist",
+                "value": 0.30000001192092896,
+                "valueStr": ""
+              },
+              {
+                "key": "sheild_cd",
+                "value": 18.0,
+                "valueStr": ""
+              }
+            ],
+            "buffId": "buff_chr_0034_typhoea_talent_linken_sphere"
+          },
+          "attachSkill": {
+            "blackboard": [],
+            "skillId": "",
+            "skillPath": ""
+          },
+          "attrModifier": {
+            "attrType": 0,
+            "attrValue": 0.0,
+            "modifierType": 0,
+            "modifyAttributeType": 0
+          },
+          "modifyType": 5,
+          "skillBbModifier": {
+            "bbKey": "",
+            "floatValue": 0.0,
+            "modifyType": 0,
+            "skillId": "",
+            "stringValue": ""
+          },
+          "skillParamModifier": {
+            "modifyType": 0,
+            "paramType": 0,
+            "paramValue": 0.0,
+            "skillId": ""
+          }
+        }
+      ],
+      "desc": "每次进入<@ba.key>浮空</>状态时，持续期间内激活<@ba.key>防御护罩</>，使自身受到的伤害<@ba.vup>-{damage_resist:0%}</>且更难被打断，在受到伤害时<@ba.key>防御护罩</>会被击碎，且<@ba.vup>{sheild_cd:0}</>秒内无法再次激活。",
+      "id": "chr_0034_typhoea_talent_2_2"
+    }
+  },
+  "passiveNodes": [
+    {
+      "breakStage": 3,
+      "iconId": "icon_talent_typhoea_01",
+      "index": 0,
+      "level": 3,
+      "name": "猎物清点",
+      "talentEffectId": "chr_0034_typhoea_talent_1_3"
+    },
+    {
+      "breakStage": 3,
+      "iconId": "icon_talent_typhoea_02",
+      "index": 1,
+      "level": 2,
+      "name": "猎手的专注",
+      "talentEffectId": "chr_0034_typhoea_talent_2_2"
+    }
+  ],
+  "factory": [
+    {
+      "desc": "进驻培养舱时，矿物质料的培养速度提升30%",
+      "effectType": 3,
+      "icon": "facskill_spaceship_plant_mineral",
+      "id": "spaceship_skill_chr_0034_typhoea_1_2",
+      "level": 2,
+      "name": "晶石低语·γ",
+      "parameters": [
+        {
+          "realType": 0,
+          "valueBoolList": null,
+          "valueFloatList": [
+            0.30000001192092896
+          ],
+          "valueIntList": null,
+          "valueStringList": [
+            "0.30000000000000004"
+          ],
+          "valueType": 0,
+          "valueVector3": null
+        },
+        {
+          "realType": 0,
+          "valueBoolList": null,
+          "valueFloatList": [
+            3.0
+          ],
+          "valueIntList": [
+            3
+          ],
+          "valueStringList": [
+            "3"
+          ],
+          "valueType": 0,
+          "valueVector3": null
+        }
+      ],
+      "roomType": 2,
+      "skillNamePostfix": "γ",
+      "sortId": 118,
+      "talentName": "晶石低语",
+      "index": 0
+    },
+    {
+      "desc": "进驻培养舱时，菌类质料的培养速度提升30%",
+      "effectType": 3,
+      "icon": "facskill_spaceship_plant_fungus",
+      "id": "spaceship_skill_chr_0034_typhoea_2_2",
+      "level": 2,
+      "name": "孢子生灵·γ",
+      "parameters": [
+        {
+          "realType": 0,
+          "valueBoolList": null,
+          "valueFloatList": [
+            0.30000001192092896
+          ],
+          "valueIntList": null,
+          "valueStringList": [
+            "0.30000000000000004"
+          ],
+          "valueType": 0,
+          "valueVector3": null
+        },
+        {
+          "realType": 0,
+          "valueBoolList": null,
+          "valueFloatList": [
+            1.0
+          ],
+          "valueIntList": [
+            1
+          ],
+          "valueStringList": [
+            "1"
+          ],
+          "valueType": 0,
+          "valueVector3": null
+        }
+      ],
+      "roomType": 2,
+      "skillNamePostfix": "γ",
+      "sortId": 120,
+      "talentName": "孢子生灵",
+      "index": 1
+    }
+  ],
+  "groups": {
+    "chr_0034_typhoea_ComboSkill": {
+      "conditionDesc1": "",
+      "conditionDesc2": "",
+      "conditionDescInactive1": "",
+      "conditionDescInactive2": "",
+      "conditionIcon1": "",
+      "conditionIcon2": "",
+      "conditionId1": "",
+      "conditionId2": "",
+      "conditionName1": "",
+      "conditionName2": "",
+      "conditionPostDesc1": "",
+      "conditionPostDesc2": "",
+      "desc": "当自身<#ba.arrowenergy>启示</>已满时可以发动。\n将当前<#ba.arrowenergy>启示</>全部转化为<#ba.arrownum>猎矢</>，并且重置空中普通攻击次数。\n凝聚“猎手的注视”向目标齐射，在目标区域形成<@ba.key>箭阵</>。处于<@ba.key>箭阵</>内的敌人会持续受到<@ba.natur>自然伤害</>和<#ba.slow>缓速</>，同时受到的<#ba.naturalburst>自然爆发</>伤害提高。\n<@ba.info>每2点启示可以转化为1枚猎矢。</>",
+      "icon": "icon_combo_skill_typhoea_01",
+      "name": "野棘丛生",
+      "skillGroupId": "chr_0034_typhoea_ComboSkill",
+      "skillGroupType": 3,
+      "skillIdList": [
+        "chr_0034_typhoea_combo_skill",
+        "chr_0034_typhoea_combo_skillfloating"
+      ]
+    },
+    "chr_0034_typhoea_NormalAttack": {
+      "conditionDesc1": "",
+      "conditionDesc2": "",
+      "conditionDescInactive1": "",
+      "conditionDescInactive2": "",
+      "conditionIcon1": "",
+      "conditionIcon2": "",
+      "conditionId1": "",
+      "conditionId2": "",
+      "conditionName1": "",
+      "conditionName2": "",
+      "conditionPostDesc1": "",
+      "conditionPostDesc2": "",
+      "desc": "普通攻击：\n对敌人进行至多5段攻击，造成<@ba.natur>自然伤害</>。作为主控干员时，<#ba.lastcombo>重击</>会造成<@ba.poise>{poise:0}</>点失衡。\n\n下落攻击：\n处于空中时使用普通攻击，会下落并攻击附近敌人，造成<@ba.natur>自然伤害</>。\n\n处决攻击：\n附近有敌人处于失衡状态时使用普通攻击，将处决该敌人，造成大量<@ba.natur>自然伤害</>并恢复一定技力。",
+      "icon": "icon_attack_funnel",
+      "name": "追猎荒原",
+      "skillGroupId": "chr_0034_typhoea_NormalAttack",
+      "skillGroupType": 0,
+      "skillIdList": [
+        "chr_0034_typhoea_attack1",
+        "chr_0034_typhoea_attack2",
+        "chr_0034_typhoea_attack3",
+        "chr_0034_typhoea_attack4",
+        "chr_0034_typhoea_attack5",
+        "chr_0034_typhoea_power_attack",
+        "chr_0034_typhoea_plunging_attack_end"
+      ]
+    },
+    "chr_0034_typhoea_NormalSkill": {
+      "conditionDesc1": "",
+      "conditionDesc2": "",
+      "conditionDescInactive1": "",
+      "conditionDescInactive2": "",
+      "conditionIcon1": "",
+      "conditionIcon2": "",
+      "conditionId1": "",
+      "conditionId2": "",
+      "conditionName1": "",
+      "conditionName2": "",
+      "conditionPostDesc1": "",
+      "conditionPostDesc2": "",
+      "desc": "跃入空中进入短暂<@ba.key>浮空</>状态，期间可施放5次空中普通攻击，每次可同时攻击至多2名目标，造成<@ba.natur>自然伤害</>。\n每次空中普通攻击若命中带有<#ba.naturalinflict>自然附着</>的敌人，则消耗目标身上的1层<#ba.naturalinflict>自然附着</>，获得1点<#ba.arrowenergy>启示</>，并额外获得终结技能量。\n若自身仍存有<#ba.arrownum>猎矢</>，则会消耗1枚<#ba.arrownum>猎矢</>，将空中普通攻击转化为<@ba.key>强化射击</>。\n<@ba.key>强化射击</>：命中后额外强制造成一次<#ba.naturalburst>自然爆发</>；若消耗了目标身上的<#ba.naturalinflict>自然附着</>，则本次造成的<#ba.naturalburst>自然爆发</>伤害会提升。\n<@ba.info>作为主控干员时，第五次空中普通攻击同时视为重击与强化射击，且无需消耗猎矢。</>",
+      "icon": "icon_skill_typhoea_01",
+      "name": "风矢穿林",
+      "skillGroupId": "chr_0034_typhoea_NormalSkill",
+      "skillGroupType": 1,
+      "skillIdList": [
+        "chr_0034_typhoea_normal_skill_floating_start",
+        "chr_0034_typhoea_normal_skill_floating_loop",
+        "chr_0034_typhoea_normal_skill_floating_end",
+        "chr_0034_typhoea_floating_attack1",
+        "chr_0034_typhoea_floating_attack2",
+        "chr_0034_typhoea_floating_attack3",
+        "chr_0034_typhoea_floating_attack4",
+        "chr_0034_typhoea_floating_attack5"
+      ]
+    },
+    "chr_0034_typhoea_UltimateSkill": {
+      "conditionDesc1": "",
+      "conditionDesc2": "",
+      "conditionDescInactive1": "",
+      "conditionDescInactive2": "",
+      "conditionIcon1": "",
+      "conditionIcon2": "",
+      "conditionId1": "",
+      "conditionId2": "",
+      "conditionName1": "",
+      "conditionName2": "",
+      "conditionPostDesc1": "",
+      "conditionPostDesc2": "",
+      "desc": "拉弓射出一支强力箭矢，命中目标后引发爆炸，对范围内的敌人造成高额<@ba.natur>自然伤害</>。之后会进入<@ba.key>浮空</>状态，并且重置空中普通攻击次数。\n之后的五次空中普通攻击命中敌人时，都会在目标的位置产生一轮<@ba.key>箭雨</>，造成<@ba.natur>自然伤害</>。第五轮<@ba.key>箭雨</>为强化<@ba.key>箭雨</>，造成的伤害提升。\n施放终结技可立即获得<@ba.vup>{arrow_num_given:0}</>枚<#ba.arrownum>猎矢</>。",
+      "icon": "icon_ultimate_skill_typhoea_01",
+      "name": "冰山呼告",
+      "skillGroupId": "chr_0034_typhoea_UltimateSkill",
+      "skillGroupType": 2,
+      "skillIdList": [
+        "chr_0034_typhoea_ultimate_skillfloating"
+      ]
+    }
+  },
+  "skills": {
+    "chr_0034_typhoea_combo_skill": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 2.0,
+          "valueStr": ""
+        },
+        {
+          "key": "atk_scale_persistent",
+          "value": 1.0,
+          "valueStr": ""
+        },
+        {
+          "key": "persistent_time",
+          "value": 6.0,
+          "valueStr": ""
+        },
+        {
+          "key": "usp",
+          "value": 10.0,
+          "valueStr": ""
+        },
+        {
+          "key": "persistent_naturalburst_increase",
+          "value": 0.10000000149011612,
+          "valueStr": ""
+        },
+        {
+          "key": "persistent_slow",
+          "value": 0.6000000238418579,
+          "valueStr": ""
+        },
+        {
+          "key": "persistent_slow_show",
+          "value": 0.4000000059604645,
+          "valueStr": ""
+        },
+        {
+          "key": "count",
+          "value": 3.0,
+          "valueStr": ""
+        },
+        {
+          "key": "poise",
+          "value": 10.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 19.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 6,
+      "iconId": "icon_combo_skill_typhoea_01",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0034_typhoea_combo_skill",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "200%",
+          "name": "“猎手的注视”命中伤害"
+        },
+        {
+          "conditionId": "",
+          "desc": "10",
+          "name": "失衡值"
+        },
+        {
+          "conditionId": "",
+          "desc": "10",
+          "name": "获得终结技能量"
+        },
+        {
+          "conditionId": "",
+          "desc": "100%",
+          "name": "区域持续伤害"
+        },
+        {
+          "conditionId": "",
+          "desc": "60%",
+          "name": "缓速效果"
+        },
+        {
+          "conditionId": "",
+          "desc": "10%",
+          "name": "自然爆发伤害提高"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0034_typhoea_combo_skillfloating": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 2.0,
+          "valueStr": ""
+        },
+        {
+          "key": "atk_scale_persistent",
+          "value": 1.0,
+          "valueStr": ""
+        },
+        {
+          "key": "persistent_time",
+          "value": 6.0,
+          "valueStr": ""
+        },
+        {
+          "key": "usp",
+          "value": 10.0,
+          "valueStr": ""
+        },
+        {
+          "key": "persistent_naturalburst_increase",
+          "value": 0.10000000149011612,
+          "valueStr": ""
+        },
+        {
+          "key": "persistent_slow",
+          "value": 0.6000000238418579,
+          "valueStr": ""
+        },
+        {
+          "key": "persistent_slow_show",
+          "value": 0.4000000059604645,
+          "valueStr": ""
+        },
+        {
+          "key": "count",
+          "value": 3.0,
+          "valueStr": ""
+        },
+        {
+          "key": "poise",
+          "value": 10.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 19.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 6,
+      "iconId": "icon_combo_skill_typhoea_01",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0034_typhoea_combo_skillfloating",
+      "skillName": "",
+      "subDescDataList": [],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0034_typhoea_attack1": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 0.46000000834465027,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 6,
+      "iconId": "icon_attack_funnel",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0034_typhoea_attack1",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "46%",
+          "name": "普攻第一段倍率"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0034_typhoea_attack2": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 0.5600000023841858,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 6,
+      "iconId": "icon_attack_funnel",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0034_typhoea_attack2",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "56%",
+          "name": "普攻第二段倍率"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0034_typhoea_attack3": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 0.8600000143051147,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 6,
+      "iconId": "icon_attack_funnel",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0034_typhoea_attack3",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "86%",
+          "name": "普攻第三段倍率"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0034_typhoea_attack4": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 0.949999988079071,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 6,
+      "iconId": "icon_attack_funnel",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0034_typhoea_attack4",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "95%",
+          "name": "普攻第四段倍率"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0034_typhoea_attack5": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 1.25,
+          "valueStr": ""
+        },
+        {
+          "key": "poise",
+          "value": 17.0,
+          "valueStr": ""
+        },
+        {
+          "key": "atb",
+          "value": 21.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 6,
+      "iconId": "icon_attack_funnel",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0034_typhoea_attack5",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "125%",
+          "name": "普攻第五段倍率"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0034_typhoea_power_attack": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 9.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 6,
+      "iconId": "icon_attack_funnel",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0034_typhoea_power_attack",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "900%",
+          "name": "处决攻击倍率"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0034_typhoea_plunging_attack_end": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 1.7999999523162842,
+          "valueStr": ""
+        },
+        {
+          "key": "display_atk_scale",
+          "value": 1.7999999523162842,
+          "valueStr": ""
+        },
+        {
+          "key": "atb",
+          "value": 0.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 6,
+      "iconId": "icon_attack_funnel",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0034_typhoea_plunging_attack_end",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "180%",
+          "name": "下落攻击倍率"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0034_typhoea_normal_skill_floating_start": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 0.5,
+          "valueStr": ""
+        },
+        {
+          "key": "poise",
+          "value": 0.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 1,
+      "costValue": 100.0,
+      "description": "",
+      "iconBgType": 6,
+      "iconId": "icon_skill_typhoea_01",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0034_typhoea_normal_skill_floating_start",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "50%",
+          "name": "起跳射击伤害倍率"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0034_typhoea_normal_skill_floating_loop": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 3.200000047683716,
+          "valueStr": ""
+        },
+        {
+          "key": "poise",
+          "value": 0.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 1,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 6,
+      "iconId": "icon_skill_typhoea_01",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0034_typhoea_normal_skill_floating_loop",
+      "skillName": "",
+      "subDescDataList": [],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0034_typhoea_normal_skill_floating_end": {
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 3.200000047683716,
+          "valueStr": ""
+        },
+        {
+          "key": "poise",
+          "value": 0.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 1,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 6,
+      "iconId": "icon_skill_typhoea_01",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0034_typhoea_normal_skill_floating_end",
+      "skillName": "",
+      "subDescDataList": [],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0034_typhoea_floating_attack1": {
+      "blackboard": [
+        {
+          "key": "atk_scale_base",
+          "value": 0.6499999761581421,
+          "valueStr": ""
+        },
+        {
+          "key": "poise",
+          "value": 0.0,
+          "valueStr": ""
+        },
+        {
+          "key": "enchence_burst_damage_rate",
+          "value": 1.2999999523162842,
+          "valueStr": ""
+        },
+        {
+          "key": "usp_recover",
+          "value": 12.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 1,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 6,
+      "iconId": "icon_skill_typhoea_01",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0034_typhoea_floating_attack1",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "65%",
+          "name": "空中普通攻击伤害"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0034_typhoea_floating_attack2": {
+      "blackboard": [
+        {
+          "key": "atk_scale_base",
+          "value": 0.6499999761581421,
+          "valueStr": ""
+        },
+        {
+          "key": "poise",
+          "value": 0.0,
+          "valueStr": ""
+        },
+        {
+          "key": "enchence_burst_damage_rate",
+          "value": 1.2999999523162842,
+          "valueStr": ""
+        },
+        {
+          "key": "usp_recover",
+          "value": 12.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 1,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 6,
+      "iconId": "icon_skill_typhoea_01",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0034_typhoea_floating_attack2",
+      "skillName": "",
+      "subDescDataList": [],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0034_typhoea_floating_attack3": {
+      "blackboard": [
+        {
+          "key": "atk_scale_base",
+          "value": 0.6499999761581421,
+          "valueStr": ""
+        },
+        {
+          "key": "poise",
+          "value": 0.0,
+          "valueStr": ""
+        },
+        {
+          "key": "enchence_burst_damage_rate",
+          "value": 1.2999999523162842,
+          "valueStr": ""
+        },
+        {
+          "key": "usp_recover",
+          "value": 12.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 1,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 6,
+      "iconId": "icon_skill_typhoea_01",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0034_typhoea_floating_attack3",
+      "skillName": "",
+      "subDescDataList": [],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0034_typhoea_floating_attack4": {
+      "blackboard": [
+        {
+          "key": "atk_scale_base",
+          "value": 0.6499999761581421,
+          "valueStr": ""
+        },
+        {
+          "key": "poise",
+          "value": 0.0,
+          "valueStr": ""
+        },
+        {
+          "key": "enchence_burst_damage_rate",
+          "value": 1.2999999523162842,
+          "valueStr": ""
+        },
+        {
+          "key": "usp_recover",
+          "value": 12.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 1,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 6,
+      "iconId": "icon_skill_typhoea_01",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0034_typhoea_floating_attack4",
+      "skillName": "",
+      "subDescDataList": [],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0034_typhoea_floating_attack5": {
+      "blackboard": [
+        {
+          "key": "atk_scale_base",
+          "value": 1.0,
+          "valueStr": ""
+        },
+        {
+          "key": "poise",
+          "value": 20.0,
+          "valueStr": ""
+        },
+        {
+          "key": "enchence_burst_damage_rate",
+          "value": 1.2999999523162842,
+          "valueStr": ""
+        },
+        {
+          "key": "atb",
+          "value": 23.0,
+          "valueStr": ""
+        },
+        {
+          "key": "usp_recover",
+          "value": 12.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 1,
+      "costValue": 0.0,
+      "description": "",
+      "iconBgType": 6,
+      "iconId": "icon_skill_typhoea_01",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0034_typhoea_floating_attack5",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "100%",
+          "name": "空中重击伤害"
+        },
+        {
+          "conditionId": "",
+          "desc": "20",
+          "name": "空中重击失衡值"
+        },
+        {
+          "conditionId": "",
+          "desc": "1.3",
+          "name": "强化射击自然爆发伤害倍率"
+        },
+        {
+          "conditionId": "",
+          "desc": "12",
+          "name": "额外终结技能量"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    },
+    "chr_0034_typhoea_ultimate_skillfloating": {
+      "blackboard": [
+        {
+          "key": "atk_scale_main",
+          "value": 3.0,
+          "valueStr": ""
+        },
+        {
+          "key": "atk_scale_center",
+          "value": 2.0,
+          "valueStr": ""
+        },
+        {
+          "key": "atk_scale_outer",
+          "value": 0.75,
+          "valueStr": ""
+        },
+        {
+          "key": "poise",
+          "value": 20.0,
+          "valueStr": ""
+        },
+        {
+          "key": "arrow_num_given",
+          "value": 2.0,
+          "valueStr": ""
+        },
+        {
+          "key": "arrow_energy_given",
+          "value": 0.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 20.0,
+      "costType": 0,
+      "costValue": 200.0,
+      "description": "",
+      "iconBgType": 6,
+      "iconId": "icon_ultimate_skill_typhoea_01",
+      "level": 12,
+      "maxChargeTime": 1,
+      "skillId": "chr_0034_typhoea_ultimate_skillfloating",
+      "skillName": "",
+      "subDescDataList": [
+        {
+          "conditionId": "",
+          "desc": "300%",
+          "name": "强力箭爆炸伤害"
+        },
+        {
+          "conditionId": "",
+          "desc": "20",
+          "name": "强力箭失衡值"
+        },
+        {
+          "conditionId": "",
+          "desc": "75%",
+          "name": "常规箭雨伤害"
+        },
+        {
+          "conditionId": "",
+          "desc": "200%",
+          "name": "强化箭雨伤害"
+        }
+      ],
+      "tagId": "",
+      "useSkillGroupIcon": false
+    }
+  },
+  "recommended": {
+    "charId": "chr_0034_typhoea",
+    "weaponIds1": [
+      "wpn_funnel_0019",
+      "wpn_funnel_0020"
+    ],
+    "weaponIds2": [
+      "wpn_funnel_0007"
+    ],
+    "weaponIds3": []
+  },
+  "weaponId": "wpn_funnel_0019",
+  "weaponName": "寒夜幽影",
+  "weaponStats": {
+    "baseAtk": 505,
+    "lvUpExp": 0,
+    "lvUpGold": 0,
+    "weaponLv": 90
+  },
+  "weaponSkills": [
+    {
+      "blackboard": [
+        {
+          "key": "agi",
+          "value": 116.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "敏捷<@ba.vup>+{agi}</>",
+      "iconBgType": 0,
+      "iconId": "",
+      "level": 7,
+      "maxChargeTime": 1,
+      "skillId": "wpn_attr_agi_high",
+      "skillName": "敏捷提升·大",
+      "subDescDataList": [],
+      "tagId": "attr_agi",
+      "useSkillGroupIcon": false
+    },
+    {
+      "blackboard": [
+        {
+          "key": "atk",
+          "value": 0.28999999165534973,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "攻击力<@ba.vup>+{atk:0.0%}</>",
+      "iconBgType": 0,
+      "iconId": "",
+      "level": 7,
+      "maxChargeTime": 1,
+      "skillId": "wpn_sp_attr_atk_high",
+      "skillName": "攻击提升·大",
+      "subDescDataList": [],
+      "tagId": "attr_atk",
+      "useSkillGroupIcon": false
+    },
+    {
+      "blackboard": [
+        {
+          "key": "spell_dmg_up",
+          "value": 0.25600001215934753,
+          "valueStr": ""
+        },
+        {
+          "key": "phy_spell_up",
+          "value": 56.0,
+          "valueStr": ""
+        },
+        {
+          "key": "wind_grant",
+          "value": 4.0,
+          "valueStr": ""
+        },
+        {
+          "key": "wind_duration",
+          "value": 15.0,
+          "valueStr": ""
+        },
+        {
+          "key": "spell_dmg_up2",
+          "value": 0.06400000303983688,
+          "valueStr": ""
+        },
+        {
+          "key": "spell_dmg_duration",
+          "value": 30.0,
+          "valueStr": ""
+        },
+        {
+          "key": "spell_dmg_max_stack",
+          "value": 4.0,
+          "valueStr": ""
+        }
+      ],
+      "coolDown": 0.0,
+      "costType": 0,
+      "costValue": 0.0,
+      "description": "法术伤害<@ba.vup>+{spell_dmg_up:0.0%}</>。\n装备者施放战技后，源石技艺强度<@ba.vup>+{phy_spell_up:0}</>，并获得{wind_grant:0}层<@ba.key>身形如风</>，持续{wind_duration:0}秒。\n<@ba.info>该效果无法叠加，<@ba.key>身形如风</>最多叠加{wind_grant:0}层。</>\n装备者造成<#ba.spellburst>法术爆发</>时，<#ba.consume>消耗</>1层<@ba.key>身形如风</>，法术伤害<@ba.vup>+{spell_dmg_up2:0.0%}</>，持续{spell_dmg_duration:0}秒。\n<@ba.info>该效果最多叠加{spell_dmg_max_stack:0}层，每层单独计算持续时间，每0.1秒最多触发一次。</>",
+      "iconBgType": 0,
+      "iconId": "",
+      "level": 4,
+      "maxChargeTime": 1,
+      "skillId": "sk_wpn_funnel_0019",
+      "skillName": "迸发·猎人本能",
+      "subDescDataList": [],
+      "tagId": "burst",
+      "useSkillGroupIcon": false
+    }
+  ],
+  "weaponPotential": 0,
+  "gemRanks": [
+    4,
+    4,
+    3
+  ],
+  "gemTags": [
+    "attr_agi",
+    "attr_atk",
+    "burst"
+  ],
+  "gemNames": [
+    "敏捷提升",
+    "攻击提升",
+    "迸发"
+  ]
+}
