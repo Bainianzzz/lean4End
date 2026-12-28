@@ -16,10 +16,6 @@ AI 根据问题整理干员机制、补充队伍规则并生成候选操作序�
 
 提弗洛斯、诀、艾尔黛拉、梨诺，单目标无终结技开场。
 
-| 期望总伤害 | 出怪后耗时 | 出怪后 DPS |
-| ---: | ---: | ---: |
-| 145,047.943 | 379 帧 | **11,481.37** |
-
 [查看完整打法和实机限制](docs/teams/TyphoeusNature.md) · [单人机制分析](docs/operators/Typhoeus.md) · [Lean 证明](Endfield/Teams/TyphoeusNature/Search.lean)
 
 <details>
