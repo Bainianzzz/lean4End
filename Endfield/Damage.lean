@@ -1,5 +1,3 @@
-import Typhoeus
-
 /- 伤害公式唯一来源：666bj《终末地数据机制导论》§1–2
    https://bbs.nga.cn/read.php?tid=46094556
    比率用 Rat，1 表示 100%。抗性、强度、防御用点数。 -/
@@ -114,30 +112,3 @@ def enemyBurnTick (maxHP intellect : Rat) : Rat :=
   maxHP / 50 * (Resistance.operator intellect).factor
 
 end Damage
-
-namespace Typhoeus
-open Damage
-
-def panelAttack (bonus flat : Rat := 0) :=
-  Damage.attack baseAttack (Data.mainStat + Data.weaponAgi) Data.subStat (pct Data.weaponAtkPct + bonus) flat
-
-structure Breakdown where
-  direct : Rat
-  burst : Rat
-  rain : Rat
-  deriving Repr
-
-def Breakdown.total (d : Breakdown) := d.direct + d.burst + d.rain
-
--- 传入命中前状态。箭雨单独结算，不继承本次普攻的连击或箭阵爆发加成。
-def resolve (s : State) (h : Hit) (c : Context := {}) (skill := Skill.other)
-    (atkBonus flatAtk extraIntensity : Rat := 0) : Breakdown :=
-  let atk := panelAttack atkBonus flatAtk
-  let ctx := { c with bonuses := pm (spellBonusPermille s) :: c.bonuses }
-  let b := { ctx with vulnerable := pct h.fieldBonus :: ctx.vulnerable }
-  { direct := regular ctx atk ((h.directBP : Rat) / 10000) skill
-    burst := if h.burstPct == 0 then 0 else
-      anomaly b atk .burst Data.level (artsIntensity s + extraIntensity) (pct h.burstPct)
-    rain := regular ctx atk (pct h.rainPct) }
-
-end Typhoeus

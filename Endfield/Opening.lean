@@ -1,4 +1,4 @@
-import Typhoeus
+import Endfield.Operators.Typhoeus.Model
 
 namespace Typhoeus.Opening
 
@@ -38,7 +38,7 @@ def run (s : State) (events : List (Nat × Action)) : Option (State × List Row)
     let (last, rows) ← run next tail
     return (last, row :: rows)
 
-open Actions.snapshot
+open Actions.Typhoeus
 
 def plan : List (Nat × Action) :=
   let a := normal_skill_floating_start.chain

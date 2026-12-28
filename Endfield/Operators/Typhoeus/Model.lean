@@ -1,5 +1,6 @@
-import Typhoeus.Actions
-import Typhoeus.Data
+import Endfield.Damage
+import Endfield.Operators.Typhoeus.Actions
+import Endfield.Operators.Typhoeus.Data
 
 namespace Typhoeus
 open Data
@@ -117,7 +118,7 @@ structure ComboTiming where
   energyGain : Option Nat := none
   deriving Repr
 
-def measuredComboTiming : ComboTiming := { cooldownStart := some Actions.snapshot.cdStart }
+def measuredComboTiming : ComboTiming := { cooldownStart := some Actions.Typhoeus.cdStart }
 
 -- 当前为单次结算。未建模输入至结算期间的动作。
 def combo (s : State) : Result := do
@@ -165,7 +166,7 @@ def shoot (s : State) (targets : List Target) : Option (State × List (Target ×
                     usp := min ultimate_skillfloating_cost (s.usp + used.toNat * floating_attack1_usp_recover)
                     sp := s.sp + if fifth && landed then floating_attack5_atb else 0 }
   let t := if enhanced && landed then burst t true else t
-  return (if fifth then { t with grace := Actions.snapshot.finishFloating } else t, targets.map fun e =>
+  return (if fifth then { t with grace := Actions.Typhoeus.finishFloating } else t, targets.map fun e =>
     ({ e with nature := e.nature - 1 },
      { directBP := base * (if paid then paidPct else 100)
        heavy := fifth
@@ -214,5 +215,32 @@ theorem fifth_free (s : State) (h : s.air = 1) (e : Target) :
     exact Nat.min_eq_right (Nat.le_of_lt_succ s.arrows.isLt)
   simp [shoot, h, guard, burst, idem]
   <;> split <;> rfl
+
+end Typhoeus
+
+namespace Typhoeus
+open Damage
+
+def panelAttack (bonus flat : Rat := 0) :=
+  Damage.attack baseAttack (Data.mainStat + Data.weaponAgi) Data.subStat (pct Data.weaponAtkPct + bonus) flat
+
+structure Breakdown where
+  direct : Rat
+  burst : Rat
+  rain : Rat
+  deriving Repr
+
+def Breakdown.total (d : Breakdown) := d.direct + d.burst + d.rain
+
+-- 传入命中前状态。箭雨单独结算，不继承本次普攻的连击或箭阵爆发加成。
+def resolve (s : State) (h : Hit) (c : Context := {}) (skill := Skill.other)
+    (atkBonus flatAtk extraIntensity : Rat := 0) : Breakdown :=
+  let atk := panelAttack atkBonus flatAtk
+  let ctx := { c with bonuses := pm (spellBonusPermille s) :: c.bonuses }
+  let b := { ctx with vulnerable := pct h.fieldBonus :: ctx.vulnerable }
+  { direct := regular ctx atk ((h.directBP : Rat) / 10000) skill
+    burst := if h.burstPct == 0 then 0 else
+      anomaly b atk .burst Data.level (artsIntensity s + extraIntensity) (pct h.burstPct)
+    rain := regular ctx atk (pct h.rainPct) }
 
 end Typhoeus

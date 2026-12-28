@@ -1,4 +1,4 @@
-import Cycle
+import Endfield.Cycle
 open Squad Squad.Move
 
 def five : Plan := ⟨some sing, [riseShot,jue] ++ List.replicate 5 fire ++ [sheep,reset,songLink]⟩

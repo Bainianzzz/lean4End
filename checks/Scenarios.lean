@@ -1,4 +1,4 @@
-import Typhoeus
+import Endfield.Operators.Typhoeus.Model
 
 open Typhoeus Typhoeus.Data
 

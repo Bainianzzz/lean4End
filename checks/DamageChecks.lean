@@ -1,4 +1,4 @@
-import Cycle
+import Endfield.Cycle
 open Damage Typhoeus
 
 -- §1 基础伤害、同区合并及不同区叠乘。

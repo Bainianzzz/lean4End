@@ -155,4 +155,4 @@ if __name__ == "__main__":
         if row["coolDown"]:
             emit(tag+"_cd", row["coolDown"]*fps)
     lines.append("end Typhoeus.Data")
-    Path("Typhoeus/Data.lean").write_text("\n".join(lines)+"\n")
+    Path("Endfield/Operators/Typhoeus/Data.lean").write_text("\n".join(lines)+"\n")

@@ -24,7 +24,7 @@
 
 ## 技能时间轴
 
-[战斗页](https://www.akedata.wiki/?plugin=combact&id=chr_0034_typhoea) 和 [技能详情示例](https://www.akedata.wiki/?plugin=v3_skill&id=chr_0034_typhoea_attack1&level=12) 使用 SkillData。运行 `python3 scripts/action_data.py` 按四份快照里的 Lv.12 技能 ID 生成 [事件表](../data/actions.json) 和 [Lean 常量](../Typhoeus/Actions.lean)。原始动作文件与等级数值分开，下载到 .lake/actions，按 SHA-256 校验。事件格式为起帧、止帧、动作类型。嵌套分支按外层区间汇总，不保证各分支同时生效。
+[战斗页](https://www.akedata.wiki/?plugin=combact&id=chr_0034_typhoea) 和 [技能详情示例](https://www.akedata.wiki/?plugin=v3_skill&id=chr_0034_typhoea_attack1&level=12) 使用 SkillData。运行 `python3 scripts/action_data.py` 按四份快照里的 Lv.12 技能 ID 生成 [事件表](../data/actions.json) 和 [Lean 常量](../Endfield/Operators/)。原始动作文件与等级数值分开，下载到 .lake/actions，按 SHA-256 校验。事件格式为起帧、止帧、动作类型。嵌套分支按外层区间汇总，不保证各分支同时生效。
 
 | 动作 | 时间轴总长 | 首个 AllowNextSkill 起帧 |
 |---|---:|---:|
@@ -42,7 +42,7 @@
 
 ## 搜索口径
 
-[Cycle.lean](../Cycle.lean) 用 Timing.margin 调整等待，Timing.sheepDelay 表示火山云额外等待。普攻空中射击在发射帧结算，提弗洛斯战技和连携按输入时结算，队友在衔接点结算。诀战技及连携合并，串行相加。最后一个动作计入衔接耗时，囹圄爆炸未完成则补齐剩余时间。尚未模拟队友并发、投射物飞行和所有条件分支。
+[Cycle.lean](../Endfield/Cycle.lean) 用 Timing.margin 调整等待，Timing.sheepDelay 表示火山云额外等待。普攻空中射击在发射帧结算，提弗洛斯战技和连携按输入时结算，队友在衔接点结算。诀战技及连携合并，串行相加。最后一个动作计入衔接耗时，囹圄爆炸未完成则补齐剩余时间。尚未模拟队友并发、投射物飞行和所有条件分支。
 
 固定主控、单目标、无初始附着、四人各连携一次、每人至多一次战技。保留原有提前重置、五发和地面重击开场，新增第五发接连携后插诀再打四发。默认 13743 条候选中 277 条通过。best_of_candidates 和 attained 验证默认出怪计时的上界与可达性。仅限这些开场候选。
 
@@ -50,4 +50,4 @@
 
 角色映射假设包括强化爆发按原倍率的 130% 计算、箭阵与沧溟星梦计入易伤、诀与艾尔黛拉的脆弱同区相加。火山云按一级强制腐蚀处理，不额外计初始异常伤害，减抗按整秒增长。囹圄爆炸取到期帧状态，到期的脆弱不覆盖爆炸。未计自然回技、持续歌声、箭阵跳伤及治疗触发增益。动作时长、浮空持续、连携窗口与同帧结算顺序仍需实测。
 
-运行 `lake build Cycle` 后执行 `lake env lean Search.lean`。输出为默认最优、三条路线对照、取消窗口检查及从光点接触计时的最优路线。原始评分单位为千分之一分。
+运行 `lake build Endfield.Cycle` 后执行 `lake env lean Endfield/Search.lean`。输出为默认最优、三条路线对照、取消窗口检查及从光点接触计时的最优路线。原始评分单位为千分之一分。
