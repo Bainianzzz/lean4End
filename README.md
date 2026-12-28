@@ -1,6 +1,7 @@
 # 终末地 · Lean 4 战斗模型
 
 四人无终结技循环见 [打法、搜索范围与验证](docs/Rotation.md)。
+生成可导入的排轴文件见 [Endaxis JSON 指南](docs/Endaxis.md)。
 
 ## 仓库导航
 

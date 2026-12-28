@@ -1,0 +1,178 @@
+{
+  "kind": "EndaxisProject",
+  "schemaVersion": 4,
+  "createdWith": "endaxis",
+  "createdAt": "2026-12-28T14:34:28.450Z",
+  "fps": 30,
+  "activeScenarioId": "demo",
+  "definitionLibrary": {
+    "operators": {},
+    "weapons": {},
+    "gears": {},
+    "gearSets": {}
+  },
+  "scenarios": [
+    {
+      "id": "demo",
+      "name": "提弗洛斯 · JSON 验证",
+      "tracks": [
+        {
+          "id": "typhoeus-1",
+          "operator": {
+            "operatorSlug": "typhoeus",
+            "level": 90,
+            "promoted": true,
+            "potential": 0,
+            "trustLevel": 4,
+            "skillLevels": {
+              "basicAttack": 12,
+              "battleSkill": 12,
+              "comboSkill": 12,
+              "ultimate": 12
+            },
+            "talentStates": {
+              "0": 3,
+              "1": 2
+            }
+          },
+          "weapon": null,
+          "gears": {
+            "armor": null,
+            "gloves": null,
+            "accessory1": null,
+            "accessory2": null
+          },
+          "initialState": {
+            "ultimateEnergy": 0
+          },
+          "skillCasts": [
+            {
+              "id": "a1",
+              "source": {
+                "kind": "operatorSkill",
+                "skillGroupKey": "basicAttack",
+                "skillKey": "chr_0034_typhoea_attack1"
+              },
+              "placement": {
+                "startFrame": 0
+              }
+            },
+            {
+              "id": "a2",
+              "source": {
+                "kind": "operatorSkill",
+                "skillGroupKey": "basicAttack",
+                "skillKey": "chr_0034_typhoea_attack2"
+              },
+              "placement": {
+                "afterCastId": "a1"
+              }
+            },
+            {
+              "id": "a3",
+              "source": {
+                "kind": "operatorSkill",
+                "skillGroupKey": "basicAttack",
+                "skillKey": "chr_0034_typhoea_attack3"
+              },
+              "placement": {
+                "afterCastId": "a2"
+              }
+            },
+            {
+              "id": "a4",
+              "source": {
+                "kind": "operatorSkill",
+                "skillGroupKey": "basicAttack",
+                "skillKey": "chr_0034_typhoea_attack4"
+              },
+              "placement": {
+                "afterCastId": "a3"
+              }
+            },
+            {
+              "id": "a5",
+              "source": {
+                "kind": "operatorSkill",
+                "skillGroupKey": "basicAttack",
+                "skillKey": "chr_0034_typhoea_attack5"
+              },
+              "placement": {
+                "afterCastId": "a4"
+              }
+            },
+            {
+              "id": "e",
+              "source": {
+                "kind": "operatorSkill",
+                "skillGroupKey": "battleSkill",
+                "skillKey": "chr_0034_typhoea_normal_skill_floating_start"
+              },
+              "placement": {
+                "startFrame": 150
+              }
+            }
+          ]
+        },
+        null,
+        null,
+        null
+      ],
+      "connections": [],
+      "level": {
+        "kind": "singleEnemy",
+        "enemy": {
+          "id": "enemy",
+          "enemy": {
+            "source": {
+              "kind": "custom",
+              "level": 90
+            },
+            "rank": "mob",
+            "editable": {
+              "hp": 100000,
+              "defense": 100,
+              "superArmor": 0,
+              "finisherMultiplier": 1,
+              "resistances": {},
+              "stagger": {
+                "maximum": 300,
+                "knotThresholds": [
+                  0.5
+                ],
+                "knotBreakDurationFrames": 60,
+                "brokenDurationFrames": 300,
+                "finisherSpRecovery": 100
+              }
+            }
+          }
+        }
+      },
+      "markers": [],
+      "battle": {
+        "prepFrames": 150,
+        "durationFrames": 3600,
+        "resourceRules": {
+          "maxSp": 300,
+          "initialSp": 200,
+          "spRecoveryPerSecond": 8
+        },
+        "automaticControlSwitches": true,
+        "automaticPickup": true
+      },
+      "mechanics": {
+        "selections": []
+      },
+      "globalConfig": {},
+      "editor": {
+        "trackHeightWeights": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "prepExpanded": false
+      }
+    }
+  ]
+}
