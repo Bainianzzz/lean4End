@@ -1,6 +1,6 @@
 # 终末地 · Lean 4 战斗模型
 
-各队打法、搜索范围与验证见[配队索引](docs/Rotation.md)。
+各队打法、搜索范围与验证见[配队文档](docs/teams/)。
 生成可导入的排轴文件见 [Endaxis JSON 格式](.agents/skills/endaxis-json/SKILL.md)。
 
 ## 仓库导航
@@ -18,7 +18,7 @@
 
 1. 在 `Endfield/Teams/<Name>/` 使用独立命名空间。参考[提弗洛斯自然队](Endfield/Teams/TyphoeusNature/)，按需实现下表中的模块。
 2. 复用 [Core](Endfield/Core/) 的伤害、时间轴和搜索函数。用 `RotationSearch.maximize` 比较候选时，非法路线返回 `none`，合法路线返回总伤害和耗时帧数。零帧路线会被排除。
-3. 将配队验证放在 `checks/Teams/<Name>.lean`，把研究范围和最优路线写入 `docs/teams/<Name>.md`，在[配队索引](docs/Rotation.md)中登记。
+3. 将配队验证放在 `checks/Teams/<Name>.lean`，把研究范围和最优路线写入 `docs/teams/<Name>.md`。
 
 | 模块 | 配队需要定义的内容 |
 |---|---|
