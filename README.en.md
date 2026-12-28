@@ -4,7 +4,7 @@
 
 <h1 align="center">lean4End · Team Planner for Arknights: Endfield</h1>
 
-<p align="center">Thank you to everyone in the Endfield community who builds tools and shares research.</p>
+<p align="center">Our sincere thanks to everyone in the Endfield community who builds tools or shares resources</p>
 
 <p align="center"><a href="README.md">中文</a> · <strong>English</strong></p>
 
@@ -43,6 +43,8 @@ lake env lean Endfield/Teams/TyphoeusNature/Search.lean
 </details>
 
 ## Data sources and tools
+
+Thank you again to everyone in the Endfield community who develops tools or contributes resources.
 
 | Resource | How lean4End uses it |
 | --- | --- |

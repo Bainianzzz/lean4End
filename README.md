@@ -4,7 +4,7 @@
 
 <h1 align="center">lean4End · 终末地配队助手</h1>
 
-<p align="center">感谢终末地社区的每一位工具开发者和资料贡献者。</p>
+<p align="center">郑重感谢终末地社区的每一位工具开发者和资料贡献者</p>
 
 <p align="center"><strong>中文</strong> · <a href="README.en.md">English</a></p>
 
@@ -43,6 +43,8 @@ lake env lean Endfield/Teams/TyphoeusNature/Search.lean
 </details>
 
 ## 数据来源与相关工具
+
+再次感谢终末地社区的每一位工具开发者和资料贡献者
 
 | 来源或工具 | 用途 |
 | --- | --- |
