@@ -1,6 +1,6 @@
 # 提弗洛斯 · 战斗模型
 
-四人无终结技循环见 [打法、搜索范围与验证](Rotation.md)。
+四人无终结技循环见 [打法、搜索范围与验证](docs/Rotation.md)。
 
 数据来自 [AKEData 干员页](https://www.akedata.wiki/?plugin=v3_character&id=chr_0034_typhoea) 和[版本清单](https://data.akedata.wiki/manifest.json)，锁定 1.7.2 热更新 12641590-7。以主控、无装备套装、无队友面板加成为默认场景。
 
@@ -18,7 +18,7 @@
 
 ## 伤害结算
 
-唯一理论来源是 [666bj《终末地数据机制导论》主帖第 1、2 节](https://bbs.nga.cn/read.php?tid=46094556)。快照仅提供角色、武器和技能输入。见 [Damage.lean](Typhoeus/Damage.lean) 和 [算例](DamageChecks.lean)。
+唯一理论来源是 [666bj《终末地数据机制导论》主帖第 1、2 节](https://bbs.nga.cn/read.php?tid=46094556)。快照仅提供角色、武器和技能输入。见 [Damage.lean](Typhoeus/Damage.lean) 和 [算例](checks/DamageChecks.lean)。
 
 - `Damage.regular` 接受对应属性、倍率、技能类别和基础伤害提升值。`Damage.anomaly` 独立计算物理异常、法术异常和法术爆发。碎冰按法术等级成长。强制施加异常默认不结算初始伤害。
 - `Context` 默认按干员 5% 暴击率、50% 额外暴伤求期望，目标防御 100、零抗、未失衡。传入本段适用的效果，比例 1 表示 100%，抗性用点数。有效防御输入限非负，原帖未给出负防御公式。非主控系数是受击方参数。特殊乘区传入最终乘数。
@@ -31,11 +31,11 @@
 
 ```sh
 lake build Opening Cycle
-lake env lean DamageChecks.lean
-lake env lean Scenarios.lean
+lake env lean checks/DamageChecks.lean
+lake env lean checks/Scenarios.lean
 ```
 
-可选运行 `python3 snapshot.py` 从固定版本重建 snapshot.json 和 Typhoeus/Data.lean，原表缓存在 .lake/ake。快照保留技能描述、原始浮点数和词条标记，Lean 按面板取整四维，倍率转成整数百分比。技能按 CharGrowthTable.skillGroupMap 关联，终结技仅引用 ultimate_skillfloating，故常规箭雨 75%、强化 200%。同前缀的 ultimate_skill 没有被该组引用。
+可选运行 `python3 scripts/snapshot.py` 从固定版本重建 data/Typhoeus.json 和 Typhoeus/Data.lean，原表缓存在 .lake/ake。快照保留技能描述、原始浮点数和词条标记，Lean 按面板取整四维，倍率转成整数百分比。技能按 CharGrowthTable.skillGroupMap 关联，终结技仅引用 ultimate_skillfloating，故常规箭雨 75%、强化 200%。同前缀的 ultimate_skill 没有被该组引用。
 
 ## 首次进入副本的九发证明
 
@@ -51,7 +51,7 @@ lake env lean Scenarios.lean
 | 166、184、202、220 | 第 5 至 8 发 | 4 → 1 | 3 → 0 | 1 → 4 | 10 |
 | 247 | 第 9 发，免费强化重击 | 0 | 0 | 5 | 10 |
 
-证明按射击前后的猎矢差值计数。第九发后不能直接再射，仍可以在结束浮空前接受连携。这里用第一条发射事件代替命中，按第一条可衔接分支排程。四人时序和假设见 [Rotation.md](Rotation.md)。
+证明按射击前后的猎矢差值计数。第九发后不能直接再射，仍可以在结束浮空前接受连携。这里用第一条发射事件代替命中，按第一条可衔接分支排程。四人时序和假设见 [Rotation.md](docs/Rotation.md)。
 
 ## 时间与终结技能量
 
@@ -74,4 +74,4 @@ lake env lean Scenarios.lean
 - 双目标各消耗一层已有自然附着，按一次射击回一次启示和额外终结技能量。同一帧的自然爆发另计一次启示。后者依据猎物清点描述，前者的双目标回能次数仍需实测。
 - 第五发免费强化，只有实际扣猎矢才享受 1.6 倍。终结技后五次空中普攻命中产生箭雨，前四次 75%，第五次 200% 且普攻为重击。假设落空占用一次机会。第五发后保留 15 帧衔接窗口，地面连携不升空，浮空连携只重置射击次数。护罩标记表示抗打断，未量化韧性。
 - 目前按事件推演，按配置事件排程，未完整模拟动作分支、浮空超时、箭阵跳伤频率、自然附着生成或全队技力自然回复。技能表的隐藏参数保留在快照中，未确认触发方式的 loop/end 倍率不额外计伤。
-- combo_iff、simultaneous 和 fifth_free 分别证明模型内的连携条件、同时爆发去重和第五发不扣箭。Scenarios.lean 提供可执行的连携、箭雨、武器和护罩示例。
+- combo_iff、simultaneous 和 fifth_free 分别证明模型内的连携条件、同时爆发去重和第五发不扣箭。checks/Scenarios.lean 提供可执行的连携、箭雨、武器和护罩示例。
