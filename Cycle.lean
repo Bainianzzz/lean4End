@@ -134,25 +134,25 @@ structure Plan where
   moves : List Move
   deriving Repr, BEq
 
-def prepare (pre : Option Move) (lead : Nat) : Option Team := do
-  match pre with
-  | none => return {}
-  | some m =>
-    guard (m == sing || m == riseShot)
-    let x ← step {} m
-    let s := tick x lead
-    return { s with damage := 0, t := { s.t with sp := 200 } }
+-- 第 0 帧主控提弗洛斯接触光点。只有非主控梨诺可对空预唱。
+def prepare (pre : Option Move) (margin : Nat) : Option Team := do
+  let mut s : Team := {}
+  if let some m := pre then
+    guard (m == sing)
+    s ← step s m
+  let x := tick s margin
+  return { x with damage := 0, t := { x.t with sp := 200 } }
 
 structure Timing where
   gap : Nat := 15
-  lead : Nat := 0
+  margin : Nat := 75
   -- 诀战技和连携为两个输入
   pairExtra : Nat := 15
   sheepDelay : Nat := 0
   deriving Inhabited
 
 def run (p : Plan) (timing : Timing := {}) : Option Team := do
-  let mut s ← prepare p.preload timing.lead
+  let mut s ← prepare p.preload timing.margin
   for m in p.moves do
     let duration := timing.gap + (if m == jue then timing.pairExtra else 0) +
       (if m == sheep then timing.sheepDelay else 0)
@@ -174,8 +174,8 @@ def plans (n : Nat) : List Plan := Id.run do
   let mut ps := #[]
   for finish in [[songLink], [songLink,dolly], [dolly,songLink]] do
     -- 空中重击触发羊。允许梨诺在腐蚀施加后、消耗前才开唱。
-    for pre in [some riseShot, some sing, none] do
-      let core := (if pre == some riseShot then [] else [riseShot]) ++ air ++ [sheep] ++ finish
+    for pre in [some sing, none] do
+      let core := [riseShot] ++ air ++ [sheep] ++ finish
       for xs in variants core (if pre == some sing then [jue] else [sing,jue]) do
         for ys in (if n == 5 then insertions reset xs else [xs]) do
           ps := ps.push ⟨pre,ys⟩
@@ -200,13 +200,13 @@ structure Best where
   plan : Plan := ⟨none,[]⟩
   deriving Repr
 
-def search (ps : List Plan) (timing : Timing := {}) :=
+def search (ps : List Plan) (timing : Timing := {}) (fromContact := false) :=
   ps.foldl (fun (acc : Best) p =>
     match run p timing with
     | none => acc
     | some s =>
       let v := score s
-      let dt := s.t.frame - timing.lead
+      let dt := if fromContact then s.t.frame else s.t.frame - timing.margin
       if v * acc.frames > acc.value * dt then ⟨acc.count+1,v,dt,p⟩
       else { acc with count := acc.count+1 }) {}
 
