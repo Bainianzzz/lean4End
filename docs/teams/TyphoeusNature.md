@@ -79,6 +79,31 @@
 
 角色映射假设包括强化爆发按原倍率的 130% 计算、箭阵与沧溟星梦计入易伤、诀与艾尔黛拉的脆弱同区相加。火山云按一级强制腐蚀处理，不额外计初始异常伤害，减抗按整秒增长。囹圄爆炸取到期帧状态，到期的脆弱不覆盖爆炸。未计自然回技、持续歌声、箭阵跳伤及治疗触发增益。动作时长、浮空持续、连携窗口与同帧结算顺序仍需实测。
 
-运行 `lake build Endfield.Teams.TyphoeusNature.Plans` 后执行 `lake env lean Endfield/Teams/TyphoeusNature/Search.lean`。输出为默认最优、三条路线对照、取消窗口检查及从光点接触计时的最优路线。原始评分单位为千分之一分。
+运行 `lake build Endfield.Teams.TyphoeusNature.Plans` 后执行 `lake env lean Endfield/Teams/TyphoeusNature/Search.lean`。输出为默认最优、三条路线对照、取消窗口检查及从光点接触计时的最优路线。将输出中的 `value` 除以 1,000 得到期望伤害，再乘以 30 并除以 `frames` 得到 DPS。
 
 </details>
+
+## 改变连携输入时间
+
+默认搜索假设第五发射出后第 1 帧就能接连携。若实测需要更长时间，先看 [Search.lean](../../Endfield/Teams/TyphoeusNature/Search.lean) 第三个 `#eval` 的输出。它只检查原路线，依次尝试第 1、7、14、15 帧。最后一项 `none` 表示原路线在第 15 帧失效。
+
+要找替代打法，在仓库根目录运行以下命令。把 `[14, 15]` 换成实测帧数，即可在同一批候选中重新搜索。
+
+```sh
+lake build Endfield.Teams.TyphoeusNature.Plans
+lake env lean --stdin <<'LEAN'
+import Endfield.Teams.TyphoeusNature.Plans
+open Squad.TyphoeusNature
+
+#eval [14, 15].map fun delay =>
+  let best := search candidates { cancelAfter := delay }
+  (delay, best.count, best.value, best.frames, best.plan)
+LEAN
+```
+
+每项依次返回输入间隔、可行路线数、伤害评分、出怪后帧数和最佳方案。
+
+- 第 14 帧有 277 条可行路线。原路线仍然最优，期望伤害 145,047.943，耗时 392 帧。
+- 第 15 帧有 276 条可行路线。最优方案改为第四发后先接提弗洛斯连携，再接诀战技和连携。这个顺序和上表的对照路线不同，期望伤害 146,244.917，耗时 413 帧。
+
+在[提弗洛斯模型](../../Endfield/Operators/Typhoeus/Model.lean)中，第 15 帧时浮空宽限时间 `grace` 归零。此时连携仍能释放，但无法恢复空中射击次数，下一发射击会因 `air = 0` 失败。[动作耗时](../../Endfield/Teams/TyphoeusNature/Cycle.lean)取决于下一步动作，排查时若把序列截在第五发，会改变它的耗时。
